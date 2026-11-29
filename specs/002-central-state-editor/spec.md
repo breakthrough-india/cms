@@ -9,14 +9,14 @@
 
 ### User Story 1 — Edit only my state's content (Priority: P1)
 
-A Karnataka editor uses the shared editor to create and update Karnataka articles, news, and events without receiving authority over Kerala or national content.
+A West Bengal editor uses the shared editor to create and update West Bengal articles, news, and events without receiving authority over Kerala or national content.
 
 **Why this priority**: Centralization must preserve editorial isolation.
-**Independent Test**: With Karnataka-only, Kerala-only, national-only, revoked, and owner identities, exercise visible controls and direct requests against every content target.
+**Independent Test**: With West Bengal-only, Kerala-only, national-only, revoked, and owner identities, exercise visible controls and direct requests against every content target.
 
 **Acceptance Scenarios**:
 
-1. **Given** a Karnataka-only editor, **When** they publish Karnataka content, **Then** the state page updates while national placement is unchanged.
+1. **Given** a West Bengal-only editor, **When** they publish West Bengal content, **Then** the state page updates while national placement is unchanged.
 2. **Given** that editor, **When** they manipulate a target, path, state field, or request to change Kerala, national content, permissions, workflows, or editor settings, **Then** the operation is denied and no mutation occurs.
 3. **Given** revoked access, **When** the next mutation is attempted, **Then** access is rechecked and denied, preserving unsaved work for recovery.
 4. **Given** an existing item's newer revision, **When** a stale editor saves, **Then** no overwrite occurs and local values remain recoverable.
@@ -72,7 +72,7 @@ An operator releases one shared editor fix without modifying or deploying state 
 
 ### Functional Requirements
 
-- **FR-001**: Keep independent state content stores and pilot Karnataka first; use Kerala as a cross-state denial/control case without moving its editor.
+- **FR-001**: Keep independent state content stores and pilot West Bengal first; use Kerala as a cross-state denial/control case without moving its editor.
 - **FR-002**: Reuse existing sign-in and grants; check both active state/action authorization and repository write permission before every mutation. Deny unknown targets and overbroad paths.
 - **FR-003**: Allow state editors to change their own articles, news, and events only; prohibit edits to national approvals, other states, layouts, settings, workflows, and grants.
 - **FR-004**: Offer national selection only to explicitly authorized national editors. State-controlled display flags MUST NOT authorize national placement. Owner access is explicit, not inferred from a state grant.
@@ -105,15 +105,16 @@ An operator releases one shared editor fix without modifying or deploying state 
 - **SC-002**: In all A-to-B revision tests, national content and assets remain A until B is explicitly approved.
 - **SC-003**: Every national state item has a traceable reviewer and exact reviewed revision; no legacy flag alone qualifies an item.
 - **SC-004**: One shared editor release updates the pilot without a state editor deployment.
-- **SC-005**: A rehearsed rollback restores editing within 30 minutes excluding provider outage, retains all pilot content, and preserves the national approval boundary.
+- **SC-005**: A rehearsed rollback restores editing within 30 minutes excluding provider outage, retains all pilot content, preserves cross-state repository restrictions, and reports that legacy state-selected national placement may return under full baseline restoration.
 - **SC-006**: Keyboard and 320/768/1280-width checks pass for edit/review/approve/withdraw flows; users can distinguish publication and approval states.
 - **SC-007**: Missing-source/revision/media tests leave the last successful public release available; duplicate-content tests never overwrite another state's item.
 
 ## Assumptions
 
-- Karnataka is the initial pilot; expansion to Kerala follows acceptance, not automatic activation.
+- West Bengal is the initial pilot; expansion to Kerala follows acceptance, not automatic activation.
 - State editors may retain existing direct access to their own repository; national approvals are stored outside state control.
 - Existing state-owned national selections are not automatically approved. A national editor must review initial selections before national cutover.
 - Latest state deletion does not silently revoke an approved national snapshot. National withdrawal is the explicit removal control.
 - No repository deletion, history rewriting, new paid service, domain migration, or blanket permission expansion is part of this pilot.
+- Pilot slug is `west-bengal`; proposed repository is `breakthrough-india/cms-west-bengal`. No separate public-site deployment initially: develop on pilot branches, validate local builds, and use a controlled release on the existing public site. Karnataka and Kerala keep existing editors. A separately configured pilot Worker can isolate the new backend code while reusing approved shared infrastructure.
 - This specification authorizes preparation and implementation work. Live cutover follows verification of restore evidence and identity-specific acceptance checks; no successful deployment is claimed by writing these documents.

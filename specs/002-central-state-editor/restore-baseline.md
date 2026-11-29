@@ -23,7 +23,7 @@ Publication reconciliation is uncommitted in cms, cms-backend, and admin-portal.
 ## Rollback procedure to make executable during planning
 
 - Freeze pilot writes briefly and record latest state content heads; preserve unsaved work and all new commits.
-- Disable the pilot editor route and restore the old Karnataka editor deployment/configuration and necessary exact OAuth origins. Do not broaden repository permissions.
+- Disable the West Bengal pilot editor route/registry entry and restore the recorded shared editor configuration and necessary exact OAuth origins. Karnataka and Kerala retain their original editors throughout. Preserve the new West Bengal content repository even if disabled. Do not broaden repository permissions.
 - Restore the previous public release artifact or revert only pilot application changes using reviewed forward commits. Never reset state history or overwrite content with the baseline checkout.
 - Preserve national approvals/snapshots and their audit trail for a later rollout. The owner explicitly permits full restoration of pre-pilot behavior, including the legacy state-controlled national-selection flag. Record when that behavior is restored and communicate that revision-based national approvals are inactive. Freezing a reviewed static release remains an optional alternative, not a mandatory rollback restriction.
 - Verify old-editor sign-in, own-state save, cross-state/direct-main-write denial, state content retained, expected baseline national-selection behavior, and no dispatch loop. Preserve new approvals for later reactivation without treating them as active enforcement. Resume writes only after checks pass.
