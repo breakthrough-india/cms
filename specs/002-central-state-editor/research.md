@@ -20,6 +20,8 @@ Decision: commit complete approved snapshot plus approval manifest atomically in
 
 ## Rollout and restoration
 
+30 November deployment decision: use proposed dedicated Worker name cms-state-content-pilot and reserve cms-state-content-pilot-auth for the later OAuth checkpoint. Do not repurpose existing Workers. Pin the existing isolated D1 through private account/UUID configuration; reuse the existing media bucket only for immutable approved-assets. A first-deployment rollback has no preceding version: preserve a disabled baseline and redeploy it if necessary, never drop schema or reset the bootstrap latch. A provider bookmark is a recovery input, not evidence of a successful restore. The concrete plan records unresolved review/provider evidence rather than manufacturing receipts.
+
 Decision: no separate public deployment initially; pilot feature disabled until acceptance. Rollback must not restore legacy state-selected national placement; keep the last approved public build frozen if the previous pipeline cannot enforce main-site-only selection. Preserve all pilot content/approvals; retain existing state editors. Exact live identities, repository visibility, and provider recovery evidence remain operational inputs before activation, never guessed grants.
 
 ## Cost

@@ -127,6 +127,8 @@ T030/C2: all editorial session/state/national endpoints and authorizers require 
 
 ## Assumptions
 
+Deployment clarification30 November2026: the next deliverable is an exact-target, disabled deployment/recovery plan under existing FR-012/FR-014 and T020/T024. Plan preparation is not authorization to apply migrations, bootstrap an owner or enable routes. The isolated pilot database is not a production backup. First deployment has no prior pilot Worker version to roll back to; recovery must pause the new service while preserving its data. See deployment-recovery-plan.md.
+
 - West Bengal is the initial pilot; expansion to Kerala follows acceptance, not automatic activation.
 - State editors may retain existing direct access to their own repository; national approvals are stored outside state control.
 - Existing state-owned national selections are not automatically approved. A national editor must review initial selections before national cutover.

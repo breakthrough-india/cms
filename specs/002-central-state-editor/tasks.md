@@ -91,6 +91,9 @@ Review date: 2026-11-30. Existing tasks and reviewer checkboxes are unchanged. F
 
 ## Phase 9: Local notification receiver
 
+Follow-up deployment planning task (30 November2026):
+- [x] T041 Prepare cms/specs/002-central-state-editor/deployment-recovery-plan.md and ignored backend configuration. Local configuration dry-run passed, 25 migration and recovery regression tests passed, and Cloudflare confirmed the proposed name was unused. Provider recovery rehearsal and review remain open under T020/T024 and access003 T020/T023. [FR-012, FR-014, FR-020]
+
 User explicitly authorized local implementation2026-11-30. Existing security12/UX6 reviewer markers stay unchecked; no live dispatch, token migration or activation. Contract clarifications precede source. Consistency analysis: FR-016-020 refine T031 with one backend-owned contract, separate machine identity from editorial Origin/grants, preserve bootstrap schema pins and rollback. No unmapped new requirement or constitution exception; actual credential/ID/restore checks remain T031/T024/T025.
 
 - [x] T034 Define authoritative cms-backend/specs/002-state-content-pilot/contracts/notification-v1.md and reconcile parent spec/plan/research/data-model/author checklist before source. [FR-016-020]

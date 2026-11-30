@@ -1,0 +1,13 @@
+# Disabled deployment checklist review
+
+Scope: backend `8153b7c`, parent002, access003, and the disabled Cloudflare deployment plan. This is an advisory requirements review. The checklist owners record their own decisions. Runtime acceptance remains tracked separately.
+
+Decision: the site owner approved proceeding with the disabled deployment in chat. The two contract clarifications were resolved in backend documentation. The runtime candidate and migration files are unchanged. The approval covers pilot schema preparation and inert Worker deployment. Reviewer-owned checkbox markers and live acceptance remain separate.
+
+| Checklist | Requirements ready for reviewer decision | Findings to resolve |
+|---|---|---|
+| Parent security/API | CHK001–002 (grant scope, freshness and GitHub rights), CHK004–009 (synthetic separation, exact revisions, concurrency, asset limits, wire contracts and orphan handling), CHK010–012 (forward rollback, recovery evidence and cost rules) | CHK003: editorial-v1 says there is no grant-management endpoint in v1, while access-v1 adds flag-gated `/v1/access` routes on the same Worker. State explicitly that the exclusion applies to the editorial contract and access-v1 governs the separate route family. |
+| Parent UX | CHK001–006. The editor design and quickstart specify release states, keyboard and responsive criteria, conflict recovery, loading/empty/error states, A/B comparison and server-side authority. CHK004's earlier design gap now has a concrete layout. | Manual keyboard, assistive technology and responsive evidence is still required for acceptance. The UI must preserve pending status until release evidence exists. |
+| Pilot access security/UX | CHK001–006 and CHK008–012. The spec and access-v1 describe owner isolation, human identity, fresh GitHub rights, atomic guarantees, same-operation replay, rollback, UI recovery, audit retention and resource bounds. | CHK007: access-v1 contains current four-migration guidance alongside operative-looking 001–003 bootstrap instructions. Consolidate these into one current requirement. The spec defines fail-closed behavior when every owner loses GitHub admin rights. Add an explicit operator path to recover external rights for an existing active owner or escalate for protected recovery, keeping the bootstrap latch intact. |
+
+The isolated test D1 export/import and Time Travel rehearsal passed. This supports the disabled deployment's recovery checkpoint. Production backup and verified Pages artifact restore, live OAuth/isolation, credential retirement, manual UX and measured operating costs remain tracked cutover evidence. No checklist markers changed.
