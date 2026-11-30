@@ -160,13 +160,13 @@
       {{/* ── Prev / Next ──────────────────────────────────────────────────── */}}
       {{ if $s.news_show_prev_next }}
       <nav class="post-prevnext" aria-label="Previous and next event">
-        {{ with .PrevInSection }}
+        {{ with partial "national-neighbor.html" (dict "page" . "direction" "prev") }}
         <a class="post-prevnext-prev" href="{{ .RelPermalink }}">
           <span>{{ i18n "prev" }}</span>
           <strong>{{ .Title }}</strong>
         </a>
         {{ end }}
-        {{ with .NextInSection }}
+        {{ with partial "national-neighbor.html" (dict "page" . "direction" "next") }}
         <a class="post-prevnext-next" href="{{ .RelPermalink }}">
           <span>{{ i18n "next" }}</span>
           <strong>{{ .Title }}</strong>

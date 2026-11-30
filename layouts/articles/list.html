@@ -4,7 +4,7 @@
 {{ with $s.articles_list_page_size }}{{ $pageSize = int . }}{{ end }}
 
 {{/* Exclude state-chapter articles (states param set) — those appear in From the States */}}
-{{ $ownArticles := where .Pages "Params.states" nil }}
+{{ $ownArticles := partial "national-pages.html" (dict "pages" (where site.RegularPages "Section" "articles")) }}
 {{ $paginator   := .Paginate ($ownArticles.ByLastmod.Reverse) $pageSize }}
 {{ $cur         := $paginator.Pages }}
 {{ $isFirstPage := eq $paginator.PageNumber 1 }}

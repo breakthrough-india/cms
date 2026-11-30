@@ -1,0 +1,14 @@
+{{- $p := .page -}}
+{{- $placement := .placement | default "national-list" -}}
+{{- $eligible := not (or $p.Params.states $p.Params.editorial_source $p.Params.editorial_approved) -}}
+{{- if $p.Params.editorial_approved -}}
+  {{- $manifest := index hugo.Data "national-approvals" -}}
+  {{- $entry := index $manifest.items ($p.Params.editorial_key | default "") -}}
+  {{- if $entry -}}
+    {{- $a := $entry.approval -}}
+    {{- $enabled := false -}}
+    {{- range hugo.Data.chapters.chapters -}}{{- if and (eq .slug $a.state) .enabled -}}{{- $enabled = true -}}{{- end -}}{{- end -}}
+    {{- $eligible = and $enabled (eq $a.status "approved") (eq $a.snapshotSha256 $p.Params.editorial_hash) (in $a.placements $placement) (eq $p.Type "approved-states") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $eligible -}}

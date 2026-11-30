@@ -31,29 +31,39 @@ Goal: West Bengal edits its own content; other-state/national changes denied. In
 
 Goal: approved A survives current state B. Independent test: approve, change text/media/slug, replace approval and withdraw; inspect national outputs and destinations.
 
-- [ ] T013 [US2] Add preview/signature/expiry/source-change/atomic-write fixtures in cms-backend/cloudflare-state-content-worker/test/approvals.test.js; identity-bound "10-minute" preview and no token-only authority. [FR-005–009]
-- [ ] T014 [US2] Implement immutable snapshot/asset capture in cms-backend/cloudflare-state-content-worker/snapshots.js with "100 assets" and "50 MiB total assets" limits; fail closed, record safe orphan recovery. [FR-006–008]
-- [ ] T015 [US2] Implement national approve/replace/withdraw in cms-backend/cloudflare-state-content-worker/approvals.js using main branch CAS, explicit national/owner grants, main write permission and derived reviewer/time. [FR-004–009]
-- [ ] T016 [US2] Add disabled West Bengal registry and approval manifest in cms/data/chapters.json and data/national-approvals.json; preserve existing state routes and no legacy auto-approval. [FR-001, FR-004–005, FR-010–011]
-- [ ] T017 [US2] Implement collision-safe pinned inputs and snapshot validation in cms/scripts/resolve-state-inputs.mjs and validate-national-snapshots.mjs; test missing refs/media and collisions in cms/tests/editorial-inputs.test.mjs. [FR-008, FR-010–011, FR-014; SC-007]
-- [ ] T018 [US2] Implement approved national destinations and shared inclusion predicate in cms/layouts/approved-states/ and layouts/partials/national-eligible.html; integrate homepage/list/search/feed/taxonomy consumers and tests in cms/tests/national-approval.test.mjs. [FR-004, FR-006, FR-011; SC-002–003]
-- [ ] T019 [US2] Implement preview/A-B review/approve/withdraw UI in admin-portal/src/pages/NationalReviewPage.jsx with caller/error/release statuses and tests in src/test/national-review.test.jsx. [FR-009, FR-013; SC-006]
+- [x] T013 [US2] Add preview/signature/expiry/source-change/atomic-write fixtures in cms-backend/cloudflare-state-content-worker/test/approvals.test.js; identity-bound "10-minute" preview and no token-only authority. [FR-005–009]
+- [x] T014 [US2] Implement immutable snapshot/asset capture in cms-backend/cloudflare-state-content-worker/snapshots.js with "100 assets" and "50 MiB total assets" limits; fail closed, record safe orphan recovery. [FR-006–008]
+- [x] T015 [US2] Implement national approve/replace/withdraw in cms-backend/cloudflare-state-content-worker/approvals.js using main branch CAS, explicit national/owner grants, main write permission and derived reviewer/time. [FR-004–009]
+- [x] T016 [US2] Add disabled West Bengal registry and approval manifest in cms/data/chapters.json and data/national-approvals.json; preserve existing state routes and no legacy auto-approval. [FR-001, FR-004–005, FR-010–011]
+- [x] T017 [US2] Implement collision-safe pinned inputs and snapshot validation in cms/scripts/resolve-state-inputs.mjs and validate-national-snapshots.mjs; test missing refs/media and collisions in cms/tests/editorial-inputs.test.mjs. [FR-008, FR-010–011, FR-014; SC-007]
+- [x] T018 [US2] Implement approved national destinations and shared inclusion predicate in cms/layouts/approved-states/ and layouts/partials/national-eligible.html; integrate homepage/list/search/feed/taxonomy consumers and tests in cms/tests/national-approval.test.mjs. [FR-004, FR-006, FR-011; SC-002–003]
+
+  T016–T018 are local implementations, with synthetic approval and real local legacy-source builds. Registry remains disabled, placeholder pilot origin is deliberately unusable, manifest is empty, and no GitHub variable or production deployment was changed. The T019 review UI is now also implemented locally; T004 reviewer checklists, manual/authenticated acceptance and recovery gates remain open.
+- [x] T019 [US2] Implement preview/A-B review/approve/withdraw UI in admin-portal/src/pages/NationalReviewPage.jsx with caller/error/release statuses and tests in src/test/national-review.test.jsx. [FR-009, FR-013; SC-006]
+
+  Local UI and supporting national read/media endpoints are implemented and tested. Known disabled chapters expose only independent national read/withdraw authority; state editing still requires enabled source access. Native confirmation, notes recovery, preview expiry and verified temporary media are covered by component/API fixtures. Manual 320/768/1280 keyboard/accessibility review, provider identity acceptance, cost measurement and live end-to-end deployment verification remain T026–T028 gates; this does not enable the pilot or approve reviewer-owned checklists.
 
 ## Phase 5 — US3: Recovery
 
 Goal: baseline restoration without content loss. Independent test: timed reversal with pilot-created content and existing state editors.
 
 - [ ] T020 [US3] Complete actual deployment/configuration/D1 recovery/R2 retention evidence in cms/specs/002-central-state-editor/restore-baseline.md, with private identifiers/archives stored outside Git. [FR-012, FR-014]
-- [ ] T021 [US3] Implement plan-only disable/restore checks in cms-automation/scripts/pilot-recovery.mjs and test/pilot-recovery.test.mjs; prohibit deletion/reset and preserve approved history. [FR-012; SC-005]
-- [ ] T022 [US3] Rehearse restoration within "30 minutes excluding provider outage" and record actual outcomes in cms/specs/002-central-state-editor/provisioning.md. Clearly report legacy national-selection behavior on full rollback. [SC-005]
+- [x] T021 [US3] Implement plan-only disable/restore checks in cms-automation/scripts/pilot-recovery.mjs and test/pilot-recovery.test.mjs; prohibit deletion/reset and preserve approved history. [FR-012; SC-005]
+- [ ] T022 [US3] Rehearse restoration within "30 minutes excluding provider outage" and record actual outcomes in cms/specs/002-central-state-editor/provisioning.md. Rollback must not restore state-controlled national selection; freeze an approved public build if necessary. [SC-005]
+
+  T021 is local plan-only tooling: it emits no apply/provider commands. T022 has a successful 22.224-second synthetic Git/Hugo artifact-restore rehearsal with source/approval preservation; actual provider rollback, identity sign-in, West Bengal editing fallback and D1/R2/configuration recovery remain unverified. T020/T022 are deliberately still open and live activation remains blocked.
 
 ## Phase 6 — US4: One editor release and controlled rollout
 
 Goal: central fix reaches pilot without state editor deployment. Independent test: release one version and verify existing states unchanged.
 
 - [ ] T023 [US4] Implement collision-refusing plan/apply content-repo template in cms-automation/scripts/provision-chapter.mjs and templates/state-content/; resolve cms-west-bengal visibility and live immutable editor IDs before remote grants. [FR-001, FR-010]
+
+  Public visibility and repository-restricted GitHub fallback are owner-approved. Deterministic template planning/local staging, collisions, resume checks, and an inactive OIDC notification client are implemented; an actual 11-file candidate is staged in ignored workspace storage. T023 remains partial: remote collision/create/apply operations and real fallback permissions are not resolved. Owner expects portal-based editor/reviewer assignment: individual immutable IDs must be resolved at grant time by a proposed owner-only access screen, not collected as a batch prerequisite. Only the initial owner requires a separately verified bootstrap. That management UI/API is an explicit design gap outside current v1. Notification receiver implementation/acceptance remains T024/T025; no main-write credential may be placed in a state-controlled workflow.
 - [ ] T024 [US4] Apply tested schema only to pilot D1, bind only pilot Worker, configure exact approved portal origin and notification targets; record actual resources in cms/specs/002-central-state-editor/provisioning.md without secrets. [FR-001–002, FR-012]
 - [ ] T025 [US4] Demonstrate shared editor release without state asset updates and record production regression, permission matrix and dispatch behavior in cms/specs/002-central-state-editor/quickstart.md. [SC-004]
+
+  Include auditing existing MAIN_REPO_PAT notification references: migrate to the authenticated dispatch-only service or verify equivalent protection against state-user access to main write credentials. Do not claim main-site isolation based only on Worker authorization while another credential path is unverified. Existing secret values/scopes have not been inspected or changed.
 
 ## Phase 7 — Cross-cutting verification
 
@@ -63,6 +73,32 @@ Goal: central fix reaches pilot without state editor deployment. Independent tes
 
 ## Dependencies and parallel opportunities
 
+Portal access management now has a dedicated Spec Kit package: [003-pilot-access-management](../003-pilot-access-management/spec.md), with backend-owned additive access-v1 contract, locally implemented API/screen/planner/executor and remaining review/acceptance tasks. It supersedes the unnumbered management design gap noted under T023; it does not complete T023/T024 or grant users. Only first-owner bootstrap remains operator-managed; subsequent editor/reviewer assignments are portal-managed after existing GitHub permissions are verified.
+
 T001–004 block source implementation; T005–007 block services. US2 requires the scoped source reads from US1; US3 operational preparation can proceed independently, but rehearsal needs built artifacts. US4 activation requires US1–3 and final checks. Within US1, API client/UI fixtures can be prepared separately from service after contract closure. Within US2, public snapshot fixtures and portal review fixtures can proceed separately after contract closure; final integration is sequential. No parallel agents are assumed or required.
 
 MVP is disabled/local US1 with synthetic grants, not a live partial security rollout. No remote schema or grant writes before local schema tests, reviewed contract and T004 pass.
+
+## Phase 8: Convergence
+
+Review date: 2026-11-30. Existing tasks and reviewer checkboxes are unchanged. Follow-ups describe remaining work, not approval or deployment. Evidence: ../003-pilot-access-management/convergence-security-review-2026-11-30.md.
+
+- [x] T029 CRITICAL: Reject or safely render executable legacy state markup before import in cms/scripts/resolve-state-inputs.mjs; review cms/hugo.toml, layouts/partials/head.html and state detail rendering so an untrusted state author cannot supply script elements executable under the public CSP. Add a synthetic legacy-body regression in cms/tests/editorial-inputs.test.mjs and verify existing state content/routes. Update owning design/contract decisions before implementation. [C1; Constitution IV; FR-008, FR-010, FR-014] (contradicts)
+- [x] T030 Enforce mandatory configured Origin consistently for editorial session, state content and national routes in cms-backend/cloudflare-state-content-worker/index.js and authorization.js as required by cms-backend/specs/002-state-content-pilot/contracts/editorial-v1.md; cover missing/null/wrong/exact origins for reads, writes and preflight without weakening bearer/grant checks. Land authoritative clarification first if nonbrowser support is deliberately introduced. [C2; FR-002, FR-008; contract: authorization and transport] (contradicts)
+- [ ] T031 Close T023-T025 with reviewed live repository isolation/fallback evidence, collision-safe remote provisioning and an authenticated dispatch-only notification receiver before enabling its staged client. Audit cms-karnataka/.github/workflows/notify-main.yml and cms-kerala/.github/workflows/notify-main.yml MAIN_REPO_PAT references without exposing values; prove state-controlled workflows cannot obtain main-write authority. Receiver is now locally implemented/tested under T034-T040; live identity/credential/provisioning gates remain open. [C3; FR-001-FR-004, FR-010; US4/AC1] (partial)
+- [ ] T032 Close T020/T022 with private provider configuration/D1/R2 recovery evidence and an actually retained verified approved public artifact; cms/.github/workflows/deploy.yml's one-day Pages artifact is insufficient as a durable rollback baseline. Rehearse provider/static restoration while preserving new content/approvals and blocking state-controlled national selection. [C4; FR-012, FR-014; SC-005, SC-007] (partial)
+- [ ] T033 Complete T012/T026 acceptance for state editing and national A/B review/approval/withdrawal: manual keyboard/focus/status and 320/768/1280 review plus real authenticated permission/release checks. Automated passes and template integration do not establish live permissions or manual accessibility acceptance. Preserve T004 reviewer ownership. [C5; FR-003, FR-013-FR-014; SC-001-SC-007] (partial)
+
+## Phase 9: Local notification receiver
+
+User explicitly authorized local implementation2026-11-30. Existing security12/UX6 reviewer markers stay unchecked; no live dispatch, token migration or activation. Contract clarifications precede source. Consistency analysis: FR-016-020 refine T031 with one backend-owned contract, separate machine identity from editorial Origin/grants, preserve bootstrap schema pins and rollback. No unmapped new requirement or constitution exception; actual credential/ID/restore checks remain T031/T024/T025.
+
+- [x] T034 Define authoritative cms-backend/specs/002-state-content-pilot/contracts/notification-v1.md and reconcile parent spec/plan/research/data-model/author checklist before source. [FR-016-020]
+- [x] T035 Write signed-token, transport, replay/race/rate/provider-failure fixtures in cms-backend/cloudflare-state-content-worker/test/notifications.test.js; use generated keys and fake providers with real SQLite/local D1, observe failures before implementation. [FR-016-019]
+- [x] T036 Implement permanent config/identity/store/handler modules under cms-backend/cloudflare-state-content-worker/notifications/, additive migration004 and default-off index.js dispatch. Pin audited JWT library; no runtime test bypass or public write credential. [FR-016-020]
+- [x] T037 Reconcile cms-backend/scripts/bootstrap-pilot-owner.mjs, additive migration004 bootstrap guard, test-support/access-database.js and bootstrap tests with all four migrations/notificationCount0; preserve001-003 and regenerate older plans without live SQL. [FR-018-020]
+- [x] T038 Record local commands/test separation/retention/cost/rollback and test outcomes in cms-backend/cloudflare-state-content-worker/notifications/README.md and parent quickstart; verify existing notification client wire compatibility. [FR-019-020]
+- [x] T039 Run backend/local D1 regression, dependency audit, Worker dry-run and graph/context/secret checks; record local completion separately from T031 live credential/identity/receiver activation gates. [FR-016-020]
+
+Notification local completion evidence30 November2026: backend167 tests, actual local D1 notification/bootstrap34 and automation20 tests pass without skips. Default unmodified bundled Worker also passes at2026-10-01 compatibility with every outbound provider request intercepted. Dependency audit is clean; disabled sample dry-run155.04KiB/37.30KiB gzip succeeds. Graphify AST2757 nodes/5244 edges and sanitized context/report refreshed; SQL/HCL AST extractors remain unavailable and semantic document extraction was not rerun. Source/index/history scans retain only the same11 synthetic fixture matches; no apparent live credential found, no files staged. Final policy/history/diff checks pass. Local source includes permanent runtime/tests but no generated private keys or production bypass. T031 stays open for live allowlist/credential migration/provisioning/permission/recovery/reviewer acceptance; all enable flags remain false and no live change/push/deployment occurred.
+- [x] T040 Correct the Worker-only fetch redirect mode to manual with explicit non-success/3xx rejection in notification identity/handler and existing pilot authorization/repository/access-authorization/snapshots/review modules; retain Node/browser behavior and add edge-runtime/redirect-denial regressions. Actual local Worker testing exposed unsupported redirect:error. [FR-002, FR-008, FR-016-019; contract: no redirects]

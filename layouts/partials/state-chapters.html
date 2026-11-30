@@ -1,0 +1,8 @@
+{{- $states := hugo.Data.states.states | default slice -}}
+{{- $slugs := slice -}}{{- range $states -}}{{- $slugs = $slugs | append .slug -}}{{- end -}}
+{{- range hugo.Data.chapters.chapters -}}
+  {{- if and .enabled (not (in $slugs .slug)) -}}
+    {{- $states = $states | append (dict "slug" .slug "name" .name "description" "") -}}
+  {{- end -}}
+{{- end -}}
+{{- return $states -}}

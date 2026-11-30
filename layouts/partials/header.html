@@ -20,7 +20,7 @@
         {{ end }}
       {{ end }}
       {{/* ── State Chapters dropdown ─────────────────────────────────────── */}}
-      {{ if hugo.Data.states.states }}
+      {{ if partial "state-chapters.html" . }}
       <li class="nav-dropdown">
         <button class="nav-dropdown-btn" aria-expanded="false" aria-haspopup="true">
           State Chapters
@@ -29,7 +29,7 @@
           </svg>
         </button>
         <ul class="nav-dropdown-menu" role="menu">
-          {{ range hugo.Data.states.states }}
+          {{ range partial "state-chapters.html" . }}
           <li role="none">
             <a href="{{ site.BaseURL }}states/{{ .slug }}/" role="menuitem">{{ .name }}</a>
           </li>

@@ -94,30 +94,14 @@ cleanDestinationDir = true
   [[module.mounts]]
     source = "content"
     target = "content"
-  [[module.mounts]]
-    source = "state-repos/state-karnataka/content/articles"
-    target = "content/articles"
-  [[module.mounts]]
-    source = "state-repos/state-karnataka/content/news"
-    target = "content/news"
-  [[module.mounts]]
-    source = "state-repos/state-karnataka/content/events"
-    target = "content/events"
-  [[module.mounts]]
-    source = "state-repos/state-kerala/content/articles"
-    target = "content/articles"
-  [[module.mounts]]
-    source = "state-repos/state-kerala/content/news"
-    target = "content/news"
-  [[module.mounts]]
-    source = "state-repos/state-kerala/content/events"
-    target = "content/events"
+  # State content is prepared from pinned Git inputs by resolve-state-inputs.mjs.
+  # Build with its generated hugo.json overlay; do not mount mutable state trees.
 
 [outputs]
   home = ["HTML", "RSS", "JSON"]
 
 [markup.goldmark.renderer]
-  unsafe = true
+  unsafe = false
 
 [params]
   description = "A production-ready Hugo site built with best practices."

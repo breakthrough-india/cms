@@ -1,8 +1,9 @@
 {{ define "main" }}
 {{ $s := hugo.Data.settings }}
 
-{{ $allNews     := (where site.RegularPages "Section" "news").ByLastmod.Reverse }}
-{{ $allArticles := (where site.RegularPages "Section" "articles").ByLastmod.Reverse }}
+{{ $national := partial "national-pages.html" (dict "pages" site.RegularPages "placement" "homepage") }}
+{{ $allNews     := (where $national "Section" "news").ByLastmod.Reverse }}
+{{ $allArticles := (where $national "Section" "articles").ByLastmod.Reverse }}
 
 {{/* ── Hero Slider: marked items first, fallback to latest ───────────────── */}}
 {{ $markedNews     := where $allNews "Params.show_in_slider" true }}
@@ -186,7 +187,7 @@
 
         {{/* 2 · Upcoming Events */}}
         {{ $now        := now }}
-        {{ $allEvents  := (where site.RegularPages "Section" "events").ByDate }}
+        {{ $allEvents  := (where $national "Section" "events").ByDate }}
         {{ $aiEvents   := slice }}
         {{ $stEvents   := slice }}
         {{ range $allEvents }}
@@ -260,7 +261,7 @@
 
     {{/* ── From State Chapters ─────────────────────────────────────────────── */}}
     {{/* Combined latest articles + news from all states, sorted by date */}}
-    {{ $stateContent := where site.RegularPages "Params.states" "!=" nil }}
+    {{ $stateContent := where $national "Params.editorial_approved" true }}
     {{ $stateContent  = where $stateContent "Section" "in" (slice "articles" "news") }}
     {{ $stateContent  = $stateContent.ByLastmod.Reverse | first 6 }}
     {{ if $stateContent }}

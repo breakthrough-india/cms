@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "mainRepository": "breakthrough-india/cms",
+  "chapters": [
+    {
+      "slug": "west-bengal",
+      "name": "West Bengal",
+      "repository": "breakthrough-india/cms-west-bengal",
+      "enabled": false,
+      "collections": ["articles", "news", "events"],
+      "editorOrigin": "https://pilot-disabled.invalid"
+    }
+  ]
+}

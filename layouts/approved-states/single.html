@@ -1,0 +1,25 @@
+{{ define "main" }}
+<div class="content-wrap">
+  <article class="post">
+    <header class="post-header">
+      {{ with .Params.editorial_state }}<p class="section-chip">{{ . | humanize }} Chapter</p>{{ end }}
+      <h1 class="post-title">{{ .Title }}</h1>
+      {{ with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ with .Params.event_date }}<p>Event: {{ time.Format "January 2, 2006 · 15:04 UTC" . }}</p>{{ end }}
+      {{ with .Params.event_location }}<p>{{ . }}</p>{{ end }}
+    </header>
+    {{ range .Resources }}{{ $published := .RelPermalink }}{{ end }}
+    <div class="post-content">{{ replace .Params.editorial_html "__EDITORIAL_CAPTURE__/" ("editorial-assets/" | relURL) | safeHTML }}</div>
+    {{ with .Params.editorial_documents }}
+    <div class="post-content">
+      <h2>Documents</h2>
+      <ul>{{ range . }}
+        <li><a href="{{ .file | relURL }}" download rel="noopener">{{ .label }} (PDF)</a></li>
+      {{ end }}</ul>
+    </div>
+    {{ end }}
+    {{ partial "share-buttons.html" . }}
+  </article>
+</div>
+{{ end }}

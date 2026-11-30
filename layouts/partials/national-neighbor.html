@@ -1,0 +1,5 @@
+{{- $result := false -}}
+{{- $candidate := .page.PrevInSection -}}
+{{- if eq .direction "next" -}}{{- $candidate = .page.NextInSection -}}{{- end -}}
+{{- with $candidate -}}{{- if partial "national-eligible.html" (dict "page" .) -}}{{- $result = . -}}{{- end -}}{{- end -}}
+{{- return $result -}}

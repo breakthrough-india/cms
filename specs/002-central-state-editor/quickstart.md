@@ -1,10 +1,40 @@
 # Pilot validation guide — design stage
 
+## Notification receiver local acceptance — 30 November2026
+
+Final consistency/convergence: FR-016-020 each maps to completed local T034-T039; runtime-discovered redirect compatibility is completed T040 under the original no-redirect requirement. Existing T031 remains the live prerequisite owner. No additional local implementation gap was found in the notification scope; independent checklist approval, real credentials/IDs, provider restoration and controlled activation are not claimed. Graphify AST and sanitized context/history checks pass, with semantic/SQL/HCL extraction limitations recorded in tasks.md. Runtime and automated tests stay; only generated keys/DBs and optional ignored temporary tooling are disposable.
+
+Permanent receiver and tests are implemented locally; live notification/credential migration and activation remain T031. Contract: cms-backend/specs/002-state-content-pilot/contracts/notification-v1.md. Local instructions: cms-backend/cloudflare-state-content-worker/notifications/README.md. Full backend167 tests pass; notification/bootstrap suites34 pass with actual disposable D1; existing client/template integration6 passes. Pinned jose6.2.18 audits clean. Sample Worker dry-run155.04KiB/37.30KiB gzip succeeds with all enable flags false.
+
+The full bundled Worker also passes at its actual2026-10-01 compatibility date in a local runtime: dynamically signed RSA identity, fixed mocked GitHub dispatch, durable replay and browser-Origin denial, all outbound requests intercepted. The previously installed runtime only supported May; compatible official runtime tooling was installed under ignored backend .tmp, not added as a production dependency. Actual Worker testing found redirect:error unsupported at the edge; Worker-only pilot fetches now use manual and explicitly reject3xx/non-success. Browser/Node operator behavior stays unchanged. Test-only diagnostic code was removed before the successful unmodified bundle check.
+
+Schema order is now001-004 from backend pilot-migrations/manifest.js. Migration004 adds receipts/indexes and a separate bootstrap guard, leaving001-003 unchanged. Bootstrap requires notificationCount0; the receiver requires completed initialization. Regenerate older plans; no remote migration/initial owner/dispatch/credential change was performed. Keep both runtime and automated test source after deployment; generated private signing keys and D1 fixtures are ephemeral local data, never production configuration. Pausing notifications preserves grants/content/access audit and never restores state-held main-write authority.
+
 1. Verify source recovery tags and later content commits; capture real deployments/configuration and rehearse restoration. Production backup is separate from pilot D1 isolation.
 2. Before applying any remote schema, run local pilot schema/constraint tests, backend tests, portal tests/lint/build and Hugo regression build. Never copy production member/registration data or live grants to fixtures.
 3. Test West Bengal-only, Karnataka-only, Kerala-only, national-only, owner, revoked and unauthenticated identities. Manipulated targets/paths and direct requests must not bypass denial. Check repository permission independently of D1 grant.
 4. Approve source A; publish B changing body/title/slug/assets; national cards, search, feeds, taxonomies and destination must stay A. Review B, replace approval, withdraw, and test concurrency/missing-source/missing-media failures. No implicit approval from state flags.
 5. Check keyboard, focus, error announcements and 320/768/1280 layouts. Session expiry/conflicts preserve local work and never retry overwrites automatically.
-6. Rehearse disabling the pilot and restoring old applications without deleting new content, grants or approvals. Full rollback may restore baseline selection behavior; report enforcement inactive.
+6. Rehearse disabling the pilot and restoring old applications without deleting new content, grants or approvals. Never restore state-controlled national selection; freeze the last approved public build if the previous pipeline cannot enforce main-site-only selection.
 7. Provision exact repository/Worker only after contract, tasks, security and consistency review. Add real grants only after identities and repository rights are approved. Existing production bindings remain unchanged.
 8. Enable only after all tests/recovery gates pass. Record versions, cost baseline and operator; review weekly and at 30 days. No live activation is claimed by these instructions.
+
+## Local core CMS verification
+
+Use Node 24 and Hugo 0.161.1 (the workflow now pins the tested Hugo version). No additional Node package is required; existing YAML/TOML state front matter is parsed by Hugo's converter in an isolated temporary content tree. Canonical pilot records use the versioned JSON contract copies in scripts/editorial/. Reconcile those copies with the authoritative backend contract whenever that contract changes.
+
+Run node --test tests/*.test.mjs, node scripts/validate-publications.mjs and node scripts/validate-national-snapshots.mjs from cms. Synthetic integration fixtures create local Git repositories and run Hugo; no remote grants or assets are used. Cases inspect real HTML, search JSON, RSS, state taxonomy pages, immutable images and PDF bytes at a /cms/ base URL.
+
+For a fresh production-like local build: node scripts/fetch-state-inputs.mjs, then node scripts/resolve-state-inputs.mjs, then hugo --config hugo.toml,.editorial-build/hugo.json. Fetch uses only reviewed GitHub repositories and currently public repository access; private pilot access needs separately reviewed read-only credentials before activation. Do not reuse an old generated directory: select a new output directory and use its configuration overlay. A plain Hugo invocation intentionally omits imported state inputs.
+
+When active approvals contain media, configure CMS_SNAPSHOT_ASSET_BASE_URL as a repository-level GitHub Actions variable containing the existing public https://pub-….r2.dev origin. The build job has no github-pages environment context, so an environment-only variable is insufficient. No variable is configured by this implementation. Empty/disabled approval manifests need no asset origin. Redirects, arbitrary asset origins, corrupt/missing binaries and overflow fail the candidate build. No credentials or custom R2 domain are needed for this public capture read path.
+
+Deployments use the generated overlay and retain a sanitized editorial-inputs artifact for 30 days. Never restore the old unfiltered copy commands as a deployment fallback: failed validation must preserve the last approved release. Manual keyboard/responsive review and authenticated live acceptance remain pending alongside T004/T012/T026 and recovery tasks.
+
+## National review UI verification
+
+The local portal now exposes /national-review to server-derived national:read sessions, including a national-only reviewer without production operational roles. State-only users have no national menu/route access. New review/approval still requires enabled source permissions; existing decisions can be read/withdrawn after source disablement using independent national capabilities. Refresh the pilot sign-in/session when testing the extended capability contract; do not map these roles into production owner/moderator privileges.
+
+Local tests: npm test -- --maxWorkers=2, npm run lint and npm run build in admin-portal; npm test in cms-backend. Verify an A/B comparison, preview expiry, changed placements, explicit approve/withdraw confirmation, stale-decision reload, preserved/copied notes, revoked access, source unavailable, binary checksums and object-URL cleanup. Saved mutations report Pending public build / deployment unverified. There is no live-release status endpoint yet and no fabricated deployment success.
+
+Preview media revalidates the bounded source snapshot for each requested binary. This avoids public preview uploads and keeps caller/source/hash checks authoritative, but increases read/subrequest work. Measure representative media-heavy reviews and Worker/R2 usage before activation under T027. Manual keyboard/focus/320/768/1280 checks and authenticated provider/deployment acceptance remain open; component tests do not complete them.

@@ -3,7 +3,7 @@
 {{ $s := hugo.Data.settings }}
 {{ $eventsWorkerURL := $s.events_worker_url | default "https://cms-events-theme2.e-anandraj.workers.dev" }}
 {{ $membershipWorkerURL := $s.membership_worker_url | default "https://cms-membership-theme2.e-anandraj.workers.dev" }}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' {{ $eventsWorkerURL }} {{ $membershipWorkerURL }}; base-uri 'self'; form-action 'self'; child-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.min.js; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' {{ $eventsWorkerURL }} {{ $membershipWorkerURL }}; base-uri 'self'; form-action 'self'; child-src 'none'">
 <title>{{ if not .IsHome }}{{ .Title }} | {{ end }}{{ site.Title }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 

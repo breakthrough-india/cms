@@ -2,7 +2,8 @@
 {{ $s := hugo.Data.settings }}
 {{ $pageSize := $s.news_list_page_size | default 20 }}
 
-{{ $paginator   := .Paginate (.Pages.ByLastmod.Reverse) $pageSize }}
+{{ $national := partial "national-pages.html" (dict "pages" (where site.RegularPages "Section" "news")) }}
+{{ $paginator   := .Paginate ($national.ByLastmod.Reverse) $pageSize }}
 {{ $pages       := $paginator.Pages }}
 {{ $isFirstPage := eq $paginator.PageNumber 1 }}
 

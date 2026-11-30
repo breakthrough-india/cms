@@ -26,32 +26,10 @@ jobs:
         with:
           submodules: recursive
 
-      - name: Fetch state content — Karnataka
-        run: |
-          git clone --depth=1 https://github.com/breakthrough-india/cms-karnataka.git /tmp/karnataka
-          [ -d /tmp/karnataka/content/articles ] && cp -r /tmp/karnataka/content/articles/. content/articles/ || true
-          [ -d /tmp/karnataka/content/events ]   && cp -r /tmp/karnataka/content/events/.   content/events/   || true
-          [ -d /tmp/karnataka/content/news ]     && cp -r /tmp/karnataka/content/news/.     content/news/     || true
-
-      - name: Fetch state content — Kerala
-        run: |
-          git clone --depth=1 https://github.com/breakthrough-india/cms-kerala.git /tmp/kerala
-          [ -d /tmp/kerala/content/articles ] && cp -r /tmp/kerala/content/articles/. content/articles/ || true
-          [ -d /tmp/kerala/content/events ]   && cp -r /tmp/kerala/content/events/.   content/events/   || true
-          [ -d /tmp/kerala/content/news ]     && cp -r /tmp/kerala/content/news/.     content/news/     || true
-
-      # Add more states here following the same pattern, e.g.:
-      # - name: Fetch state content — Tamil Nadu
-      #   run: |
-      #     git clone --depth=1 https://github.com/breakthrough-india/cms-tamilnadu.git /tmp/tamilnadu
-      #     [ -d /tmp/tamilnadu/content/articles ] && cp -r /tmp/tamilnadu/content/articles/. content/articles/ || true
-      #     [ -d /tmp/tamilnadu/content/events ]   && cp -r /tmp/tamilnadu/content/events/.   content/events/   || true
-      #     [ -d /tmp/tamilnadu/content/news ]     && cp -r /tmp/tamilnadu/content/news/.     content/news/     || true
-
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: 'latest'
+          hugo-version: '0.161.1'
           extended: true
 
       - name: Setup Node
@@ -59,19 +37,50 @@ jobs:
         with:
           node-version: '24'
 
-      - name: Validate publication contract
+      - name: Validate CMS contracts and editorial outputs
         run: |
           node --test tests/*.test.mjs
           node scripts/validate-publications.mjs
+
+      - name: Fetch reviewed state repositories
+        run: node scripts/fetch-state-inputs.mjs
+
+      - name: Prepare pinned editorial inputs
+        env:
+          CMS_SNAPSHOT_ASSET_BASE_URL: ${{ vars.CMS_SNAPSHOT_ASSET_BASE_URL }}
+        run: node scripts/resolve-state-inputs.mjs
 
       - name: Setup Pages
         id: pages
         uses: actions/configure-pages@v6
 
       - name: Build
-        run: hugo --minify --baseURL "${{ steps.pages.outputs.base_url }}"
+        run: hugo --config hugo.toml,.editorial-build/hugo.json --minify --baseURL "${{ steps.pages.outputs.base_url }}"
 
-      - name: Upload artifact
+      - name: Retain build input revisions
+        uses: actions/upload-artifact@v4
+        with:
+          name: editorial-inputs
+          path: .editorial-build/inputs.lock.json
+          retention-days: 30
+          include-hidden-files: true
+
+      - name: Create public recovery inventory
+        run: node scripts/public-artifact.mjs create public .editorial-build/public-artifact.json
+
+      - name: Retain validated public recovery candidate
+        uses: actions/upload-artifact@v4
+        with:
+          name: validated-public-build-${{ github.sha }}
+          path: |
+            public/
+            .editorial-build/inputs.lock.json
+            .editorial-build/public-artifact.json
+          retention-days: 30
+          include-hidden-files: true
+          if-no-files-found: error
+
+      - name: Upload Pages deployment artifact
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./public

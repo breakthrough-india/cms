@@ -10,3 +10,4 @@ resources/_gen/
 # macOS
 .DS_Store
 state-repos/
+.editorial-build*/

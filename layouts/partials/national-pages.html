@@ -1,0 +1,7 @@
+{{- $urls := slice -}}
+{{- range .pages -}}
+  {{- if partial "national-eligible.html" (dict "page" . "placement" ($.placement | default "national-list")) -}}
+    {{- $urls = $urls | append .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return (where .pages "RelPermalink" "in" $urls) -}}

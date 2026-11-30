@@ -1,7 +1,8 @@
 {{ define "main" }}
 
 {{ $now    := now }}
-{{ $pages  := .Pages.ByDate.Reverse }}
+{{ $national := partial "national-pages.html" (dict "pages" (where site.RegularPages "Section" "events")) }}
+{{ $pages  := $national.ByDate.Reverse }}
 
 <div class="list-hero">
   <div class="list-hero-inner">

@@ -1,5 +1,11 @@
 # Pilot architecture decisions — 31 October 2026
 
+## Security follow-up — 30 November 2026
+
+Notification design: retain runtime and automated tests; never source-control generated test private keys/local DBs. Pin jose6.2.18 for cryptographic verification, fixed issuer/JWKS from https://token.actions.githubusercontent.com/.well-known/openid-configuration, and repo/owner/workflow/ref/event/sha checks from https://docs.github.com/en/actions/reference/security/oidc. Repository dispatch needs target Contents write (https://docs.github.com/en/rest/repos/repos#create-a-repository-dispatch-event): keep a main-repository-only service credential in the Worker and verify target numeric identity before sending. Use existing pilot D1 for cross-isolate receipts/rate bounds. Strict bootstrap schema pins must include004 and receiptCount0; no real plans have been issued. Local tests do not verify live credential scope. Dependency cost is bundle/maintenance, not a paid service. Assume <=10 notifications/day, roughly300 monthly receipt writes plus cleanup/finalization/reads and target/dispatch calls; measure actual usage under existing owner review. Max10,000 live rows/24h retention bounds storage; return429 at bounds. Pause notifications for rollback while preserving access audit/content.
+
+Choose fail-closed rejection of legacy raw HTML/Hugo directives rather than a regex HTML sanitizer. Existing checked-in Karnataka/Kerala Markdown requires neither. A small input guard plus unsafe=false covers import-time and renderer boundaries; ordinary Markdown/resources/routes stay compatible. The pinned Fuse search script remains allowed by exact CSP URL/SRI. For editorial APIs, mandatory exact Origin matches the existing contract/access API; operator CLI bootstrap is separate. Consistency analysis: these decisions refine FR-002/008/010/014 and existing T029/T030, introduce no new product feature, and preserve private recovery/approval gates. Acceptance tests must fail on the demonstrated vulnerabilities before implementation.
+
 ## Central host
 
 Decision: extend existing React portal, reuse its UI and Git editing patterns, retain Sveltia state editors for Karnataka/Kerala. Alternative: central Sveltia runtime. Rationale: the required national snapshot approval flow already needs a controlled backend; one portal avoids another parallel editor workflow. No state editor migration during West Bengal pilot.
@@ -14,7 +20,7 @@ Decision: commit complete approved snapshot plus approval manifest atomically in
 
 ## Rollout and restoration
 
-Decision: no separate public deployment initially; pilot feature disabled until acceptance. User explicitly permits full baseline rollback including legacy state-selected national placement. Preserve all pilot content/approvals; retain existing state editors. Exact live identities, repository visibility, and provider recovery evidence remain operational inputs before activation, never guessed grants.
+Decision: no separate public deployment initially; pilot feature disabled until acceptance. Rollback must not restore legacy state-selected national placement; keep the last approved public build frozen if the previous pipeline cannot enforce main-site-only selection. Preserve all pilot content/approvals; retain existing state editors. Exact live identities, repository visibility, and provider recovery evidence remain operational inputs before activation, never guessed grants.
 
 ## Cost
 
