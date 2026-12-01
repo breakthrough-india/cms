@@ -122,7 +122,8 @@ Review date: 2026-11-30. Existing tasks and reviewer checkboxes are unchanged. F
 Sandbox Pages manual action follow-up (2 December 2026; parent FR-012/FR-014):
 - [x] Document the exact sandbox destination, read-only build inputs, noindex/output gates, secret scope, recovery artifact and previous Pages deployment rollback in sandbox `docs/sandbox-pages-action.md`. Reviewer-owned security/UX checklist states remain unchanged; provider review still open.
 - [x] Archive inherited GitHub Pages workflows outside `.github/workflows/`, add a manual-only Cloudflare Pages build/deploy workflow, and validate local contracts/build/output. Actions remain disabled pending provider configuration; remote workflow parsing and dispatch are not yet verified.
-- [ ] Set an owner-controlled protected environment and dedicated Pages Edit secret, enable sandbox Actions, dispatch from `main`, verify deployment and restore path. Record provider evidence separately from local completion.
+- [x] Create `wb-e2e-pages` with `breakthrough-india` as required reviewer, only `main` as deployment branch, and the nonsecret account ID environment variable. Read-back confirmed all three settings; repository Actions remains disabled.
+- [ ] Owner installs a dedicated Pages Edit token as environment secret `CLOUDFLARE_WB_E2E_PAGES_TOKEN`; then enable sandbox Actions, dispatch from `main`, verify deployment and restore path. Record provider evidence separately from local completion.
 
 Consistency analysis: the sandbox action refines existing isolated acceptance and restoration requirements. It adds no editorial API or cross-repository contract. The state source stays read-only to the build; only main-site maintainers may edit or dispatch the sandbox workflow. A Pages Edit token is account-scoped, so main-branch/environment protection and fixed project destination are mandatory. Local build success is distinct from provider deployment. Existing reviewer checklists remain open.
 
