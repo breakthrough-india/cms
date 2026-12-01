@@ -1,0 +1,105 @@
+name: Retain approved public recovery build
+
+on:
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: Successful main deploy workflow run ID
+        required: true
+        type: string
+      source_artifact_id:
+        description: Validated public build artifact ID from that run
+        required: true
+        type: string
+      source_sha:
+        description: Exact source commit of that run
+        required: true
+        type: string
+      approval_manifest_sha256:
+        description: SHA-256 of current main-owned national approvals manifest
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  retain:
+    if: github.ref == 'refs/heads/main'
+    environment: public-recovery
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Check exact run, artifact, and current approval manifest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.source_run_id }}
+          ARTIFACT_ID: ${{ inputs.source_artifact_id }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+          MANIFEST_SHA: ${{ inputs.approval_manifest_sha256 }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/public-recovery" |
+            jq -e '[.protection_rules[].type] | (index("required_reviewers") != null and index("branch_policy") != null)'
+          [[ "$RUN_ID" =~ ^[1-9][0-9]{0,18}$ ]]
+          [[ "$ARTIFACT_ID" =~ ^[1-9][0-9]{0,18}$ ]]
+          [[ "$SOURCE_SHA" =~ ^[a-f0-9]{40}$ ]]
+          [[ "$MANIFEST_SHA" =~ ^[a-f0-9]{64}$ ]]
+          test "$(sha256sum data/national-approvals.json | cut -d' ' -f1)" = "$MANIFEST_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > "$RUNNER_TEMP/source-run.json"
+          jq -e --arg sha "$SOURCE_SHA" '
+            .head_sha == $sha and .head_branch == "main" and .conclusion == "success" and
+            (.path | startswith(".github/workflows/deploy.yml")) and
+            (.event == "push" or .event == "repository_dispatch")
+          ' "$RUNNER_TEMP/source-run.json"
+          git merge-base --is-ancestor 2eef015e238db0dcfc4b02a7bb905b47a791521e "$SOURCE_SHA"
+          git merge-base --is-ancestor "$SOURCE_SHA" "$GITHUB_SHA"
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID" > "$RUNNER_TEMP/source-artifact.json"
+          jq -e --arg sha "$SOURCE_SHA" --argjson run "$RUN_ID" '
+            .expired == false and .name == ("validated-public-build-" + $sha) and
+            .workflow_run.id == $run
+          ' "$RUNNER_TEMP/source-artifact.json"
+      - uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ inputs.source_artifact_id }}
+          run-id: ${{ inputs.source_run_id }}
+          github-token: ${{ github.token }}
+          path: candidate
+      - name: Verify and seal retained build
+        env:
+          RUN_ID: ${{ inputs.source_run_id }}
+          ARTIFACT_ID: ${{ inputs.source_artifact_id }}
+          SOURCE_SHA: ${{ inputs.source_sha }}
+        run: |
+          set -euo pipefail
+          node scripts/recovery-gate.mjs candidate candidate data/national-approvals.json "$SOURCE_SHA" "$RUN_ID" "$ARTIFACT_ID" recovery-receipt.json
+          python3 scripts/recovery-archive.py pack candidate public-recovery.tar.gz
+          node scripts/recovery-gate.mjs seal public-recovery.tar.gz recovery-receipt.json
+          python3 scripts/recovery-archive.py extract public-recovery.tar.gz "$RUNNER_TEMP/recovery-extract"
+          node scripts/recovery-gate.mjs restore "$RUNNER_TEMP/recovery-extract" data/national-approvals.json recovery-receipt.json public-recovery.tar.gz "approved-public-$RUN_ID-$ARTIFACT_ID" "$(jq -r .archiveSha256 recovery-receipt.json)"
+      - name: Create uniquely named retained release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ inputs.source_run_id }}
+          ARTIFACT_ID: ${{ inputs.source_artifact_id }}
+        run: |
+          set -euo pipefail
+          tag="approved-public-$RUN_ID-$ARTIFACT_ID"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Recovery release already exists; no asset will be overwritten.' >&2
+            exit 1
+          fi
+          gh release create "$tag" --draft --target "$GITHUB_SHA" --title "$tag" \
+            --notes 'Verified public recovery build. See recovery-receipt.json for exact source and hashes.' --latest=false
+          gh release upload "$tag" public-recovery.tar.gz recovery-receipt.json
+          gh release edit "$tag" --draft=false --latest=false
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" |
+            jq -e '.immutable == true and .draft == false and
+              ([.assets[].name] | sort) == (["public-recovery.tar.gz", "recovery-receipt.json"] | sort)'

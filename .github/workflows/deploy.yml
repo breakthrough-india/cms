@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: vars.PUBLIC_DEPLOY_FREEZE != 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -68,6 +69,9 @@ jobs:
       - name: Create public recovery inventory
         run: node scripts/public-artifact.mjs create public .editorial-build/public-artifact.json
 
+      - name: Verify public recovery inventory
+        run: node scripts/public-artifact.mjs verify public .editorial-build/public-artifact.json
+
       - name: Retain validated public recovery candidate
         uses: actions/upload-artifact@v4
         with:
@@ -87,6 +91,7 @@ jobs:
           retention-days: 1
 
   deploy:
+    if: vars.PUBLIC_DEPLOY_FREEZE != 'true'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

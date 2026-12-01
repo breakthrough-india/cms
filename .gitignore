@@ -11,3 +11,5 @@ resources/_gen/
 .DS_Store
 state-repos/
 .editorial-build*/
+__pycache__/
+*.pyc

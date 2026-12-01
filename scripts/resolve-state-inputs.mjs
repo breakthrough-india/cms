@@ -5,7 +5,7 @@ import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { parseStrictJSON } from './editorial/json.mjs';
 import { validateEditorialRecord } from './editorial/record-schema.mjs';
-import { validateNationalSnapshots, validateBody, safeRead, json } from './validate-national-snapshots.mjs';
+import { validateNationalSnapshots, validateBody, safeRead, json, sha256 } from './validate-national-snapshots.mjs';
 import { renderBody } from './editorial/render.mjs';
 import { validateLegacyBody } from './editorial/legacy-body.mjs';
 
@@ -184,7 +184,7 @@ export async function resolveStateInputs({ siteRoot, stateDirectories = {}, outp
     if (r.event) Object.assign(metadata, { event_date: r.event.startsAt, event_end_date: r.event.endsAt, event_location: r.event.location });
     await writeOnce(output, `${relative}/index.md`, encode(metadata), seen);
   }
-  const lock = { schema_version: 1, sources: inputs, nationalManifestSha256: validated.manifestSha256, approvals: validated.approved.map(v => ({ key: `${v.approval.state}/${v.approval.collection}/${v.approval.id}`, snapshotSha256: v.approval.snapshotSha256 })) };
+  const lock = { schema_version: 1, sources: inputs, registrySha256: sha256(await safeRead(siteRoot, 'data/chapters.json')), nationalManifestSha256: validated.manifestSha256, approvals: validated.approved.map(v => ({ key: `${v.approval.state}/${v.approval.collection}/${v.approval.id}`, snapshotSha256: v.approval.snapshotSha256 })) };
   await writeFile(path.join(output, 'inputs.lock.json'), JSON.stringify(lock, null, 2));
   const mounts = [{ source: path.join(output, 'content'), target: 'content' }, { source: path.join(siteRoot, 'static'), target: 'static' }, { source: path.join(output, 'static'), target: 'static' }].map(m => ({ ...m, source: m.source.split(path.sep).join('/') }));
   await writeFile(path.join(output, 'hugo.json'), JSON.stringify({ module: { mounts } }));

@@ -1,0 +1,72 @@
+name: Restore approved public build
+
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Exact retained approved-public run/artifact tag
+        required: true
+        type: string
+      archive_sha256:
+        description: Independently recorded SHA-256 of the release archive
+        required: true
+        type: string
+
+permissions: {}
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && vars.PUBLIC_DEPLOY_FREEZE == 'true'
+    environment: public-recovery
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Download exact retained release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          DIGEST: ${{ inputs.archive_sha256 }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/environments/public-recovery" |
+            jq -e '[.protection_rules[].type] | (index("required_reviewers") != null and index("branch_policy") != null)'
+          [[ "$TAG" =~ ^approved-public-[1-9][0-9]{0,18}-[1-9][0-9]{0,18}$ ]]
+          [[ "$DIGEST" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$TAG" |
+            jq -e --arg digest "sha256:$DIGEST" '.immutable == true and .draft == false and
+              ([.assets[].name] | sort) == (["public-recovery.tar.gz", "recovery-receipt.json"] | sort) and
+              any(.assets[]; .name == "public-recovery.tar.gz" and .digest == $digest)'
+          mkdir retained
+          gh release download "$TAG" -p public-recovery.tar.gz -p recovery-receipt.json -D retained
+          test "$(sha256sum retained/public-recovery.tar.gz | cut -d' ' -f1)" = "$DIGEST"
+          python3 scripts/recovery-archive.py extract retained/public-recovery.tar.gz restored
+          node scripts/recovery-gate.mjs restore restored data/national-approvals.json retained/recovery-receipt.json retained/public-recovery.tar.gz "$TAG" "$DIGEST"
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: restored/public
+          retention-days: 1
+  deploy:
+    if: github.ref == 'refs/heads/main' && vars.PUBLIC_DEPLOY_FREEZE == 'true'
+    needs: prepare
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v5
+        id: deployment
