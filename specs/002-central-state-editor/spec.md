@@ -2,8 +2,10 @@
 
 **Feature Branch**: `pilot/west-bengal-editor`; specifications are independent of branch naming.
 **Created**: 2026-10-30
-**Status**: Local editor, approval, build and access-management candidates implemented; security remediation and release acceptance in progress; pilot not deployed.
+**Status**: West Bengal-only sandbox portal/Worker and public preview deployed for owner acceptance; production national publication and broader security/recovery gates remain open.
 **Input**: Keep state repositories, centralize editing, prevent cross-state/national edits, allow only national editors to approve exact state revisions for national placement, and provide tested restoration paths.
+
+**West Bengal-only acceptance clarification (1 December 2026)**: The owner wants the West Bengal flow exercised before any Karnataka/Kerala live migration. A full pilot test includes portal sign-in, West Bengal source save, signed national preview, approval of an exact revision, and verification of generated public output. Until the safe main-site release/recovery path is active, conduct national approval and public-output checks against an isolated copy of the main repository and a separately served preview. The existing West Bengal source repository may receive test content, but its notifications stay disabled. The live national main repository, served public site, and Karnataka/Kerala main workflows and secrets must remain unchanged. Restore the pilot Worker's disabled registry after the test while retaining test content and approval evidence for review. This is acceptance testing, not permission to activate the production publication pipeline.
 
 ## User Scenarios & Testing
 

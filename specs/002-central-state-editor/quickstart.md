@@ -1,4 +1,12 @@
-# Pilot validation guide — design stage
+# Pilot validation guide
+
+## West Bengal-only sandbox acceptance (active pilot; 2 December 2026)
+
+Open `https://pilot-west-bengal-editor.admin-breakthrough-india.pages.dev` and use **Sign in to state-content pilot** as `breakthrough-india`. Refresh the pilot session after signing in; the live content Worker now allows West Bengal and directs national approval writes to the isolated `breakthrough-india/cms-west-bengal-e2e` repository. Its GitHub Actions are disabled. The source content remains in `breakthrough-india/cms-west-bengal`; notifications are disabled. The separate public preview is `https://cms-west-bengal-e2e.pages.dev` and carries no-index headers. Both test repositories and the Pages preview are public; use synthetic content without personal data. Do not treat that preview as the national production site.
+
+Manual owner acceptance sequence: (1) confirm **State Content** shows only the enabled West Bengal chapter; create a clearly labelled test article as published to state, save it, and note the item ID/source revision; (2) open **National Review**, select that West Bengal article, generate a signed preview, inspect its exact body and any media, and approve the desired national placement; note the approval revision and sandbox main commit; (3) pause for the operator to rebuild/redeploy the sandbox preview and confirm its national page shows A; (4) edit the source to B, confirm the sandbox national page still shows A after another preview build, then explicitly approve B and rebuild; (5) withdraw the sandbox approval and rebuild to confirm removal while the West Bengal source item remains; (6) record denial checks under a state-only account separately once that account has a verified West Bengal-only grant and own-repository permission. Do not paste OAuth tokens, signed preview URLs, private D1 exports or secrets into issue/chat evidence.
+
+The operator must regenerate pinned state inputs and validate the approval manifest before each sandbox Pages deployment. After acceptance or failure, deploy pinned content Worker version `72f945c9-ef95-406e-8fbf-f2f857d54872` at 100%, verify the chapter is disabled and the endpoint still enforces authentication, and preserve test source/sandbox approval history. If rollback is needed before acceptance, restore that version immediately; no Karnataka/Kerala or production `cms/main` rollback is involved. Provider recovery and reviewer-owned checklists remain open for production activation.
 
 ## Public recovery workflow setup (T032; not yet deployed)
 
