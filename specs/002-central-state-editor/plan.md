@@ -4,6 +4,8 @@ Date: 2026-10-31; status updated 2026-11-30: local implementation/security remed
 
 ## Summary
 
+Sandbox Pages follow-up (2 December 2026): replace the sandbox copy's inherited GitHub Pages workflows with one manual Cloudflare Pages workflow. Build with pinned Hugo/Node and reviewed state input resolution, validate the root Pages URL, expected West Bengal content, noindex header and recovery inventory, then deploy only to `cms-west-bengal-e2e`. Keep repository Actions disabled until the old workflows are absent, an owner-controlled environment and Pages Edit token are configured, and the workflow is reviewed. Preserve the prior Pages deployment as rollback while the new action is tested. This does not change the canonical backend editorial contract.
+
 Extend the existing React portal with shared article/news/event editing through a new pilot content Worker. Keep separate state repositories, existing Karnataka/Kerala editors and one public Hugo deployment. West Bengal only, disabled by default. Pilot D1 holds explicit editorial grants; Git holds content, national approvals and snapshots; R2 holds immutable supporting assets.
 
 ## Technical Context

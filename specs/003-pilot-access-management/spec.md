@@ -5,6 +5,8 @@
 **Input**: Manage pilot editors and national reviewers through the portal; bootstrap only the initial owner separately. Continue every step using Spec Kit.
 **Parent**: [Central state editor](../002-central-state-editor/spec.md). This feature closes its portal grant-management gap; it does not activate the pilot.
 
+**West Bengal-only test clarification (2 December 2026)**: The owner wants to assign a second, state-only user through the portal during isolated West Bengal acceptance. Enable grant mutations only on the already deployed pilot Worker after verifying exact D1/Worker versions, owner authority, target GitHub repository write permission and absence of main/Karnataka/Kerala write permission. The owner confirms the resolved immutable identity and scope in the portal; no developer SQL grant or invitation is substituted. Keep notifications off and national approvals directed at the isolated CMS sandbox. Disable the mutation switch after assignment/revocation acceptance while preserving grants, revision and audit history. This does not approve production activation or reviewer-owned checklist markers.
+
 ## User Scenarios & Testing
 
 ### User Story 1 — Assign scoped access (Priority: P1)

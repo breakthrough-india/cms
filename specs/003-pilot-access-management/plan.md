@@ -7,6 +7,8 @@ Spec Kit selects the feature directory; its reported feature identifier does not
 
 Add owner-only access management to the existing pilot Worker and central portal. Keep existing `editorial_grants` authoritative for content authorization. Add a separate access API, atomic revision/audit storage and targeted first-owner bootstrap. No production administrator behavior or public publishing changes.
 
+West Bengal-only access acceptance: the live pilot content Worker currently serves sandbox version `12eb4eef-ea48-4909-88a2-1435cce0503d` with `PILOT_ACCESS_ENABLED=true`, `PILOT_ACCESS_MUTATIONS_ENABLED=false` and notifications off. Stage an otherwise identical version with only mutation flag true, inspect all binding names/registry/secret presence and deploy that exact version after a dry run. The owner uses the portal's resolve/preview/confirm flow for a state_editor grant; no direct SQL mutation. Read back active role/state, audit revision and denied main/other-state capabilities under the target identity. Restore the mutation-off version after the assignment/revocation checks, retaining access history; rollback of the entire pilot remains the earlier disabled version recorded by parent002. GitHub repository permissions remain an independent prerequisite and are not granted by this Worker switch. This is a configuration-only acceptance window under existing FR-001/002/008/012 and T023/T024, not a new contract or feature.
+
 ## Technical Context
 
 **Language/Version**: existing JavaScript ES modules and React/JSX; bootstrap CLI/test runtime Node24+ for node:sqlite. Worker and portal deployment runtimes unchanged.
