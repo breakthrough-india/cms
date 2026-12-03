@@ -120,6 +120,7 @@ Review date: 2026-11-30. Existing tasks and reviewer checkboxes are unchanged. F
 ## Phase 9: Local notification receiver
 
 Sandbox Pages manual action follow-up (2 December 2026; parent FR-012/FR-014):
+- [x] Temporary direct upload acceptance: pin prior sandbox Pages deployment and exact West Bengal source commit; build fresh source inputs, verify publishable item, root asset paths, noindex and public artifact inventory; deploy only to `cms-west-bengal-e2e`; verify public item and record new deployment/rollback evidence. Keep Actions disabled and no automatic trigger. [FR-012, FR-014]
 - [x] Document the exact sandbox destination, read-only build inputs, noindex/output gates, secret scope, recovery artifact and previous Pages deployment rollback in sandbox `docs/sandbox-pages-action.md`. Reviewer-owned security/UX checklist states remain unchanged; provider review still open.
 - [x] Archive inherited GitHub Pages workflows outside `.github/workflows/`, add a manual-only Cloudflare Pages build/deploy workflow, and validate local contracts/build/output. Actions remain disabled pending provider configuration; remote workflow parsing and dispatch are not yet verified.
 - [x] Create `wb-e2e-pages` with `breakthrough-india` as required reviewer, only `main` as deployment branch, and the nonsecret account ID environment variable. Read-back confirmed all three settings; repository Actions remains disabled.
