@@ -1,0 +1,80 @@
+# Feature Specification: Clear Editorial Portal and Secure Article Editor
+
+**Feature directory**: 004-editorial-experience | **Baseline**: pilot/west-bengal-editor
+**Created**: 2026-12-03 | **Status**: Design and release planning; no implementation or deployment implied
+**Parent**: ../002-central-state-editor/spec.md and ../003-pilot-access-management/spec.md
+**Input**: Make State Content, National Review and Pilot Access intuitive for nontechnical users; add article creation features with security first.
+
+## Clarification decisions
+
+- The user selected a visual editor that stores safe Markdown, with headings, formatting, links, images, captions and tables. Arbitrary pasted or saved HTML is outside the first release.
+- Preserve state-only editing and main-site-only approval of a specific revision. A state editor never chooses national placement.
+- A source save, published state record, live state page, national approval and live national page are distinct states. A Git commit alone is not evidence of deployment.
+- West Bengal is the pilot. Karnataka, Kerala, the production main site and their legacy editors stay on their current paths until the parent migration gates close.
+
+## User scenarios and independent tests
+
+### US1 — Find the right task (P1)
+
+A state editor sees “Write for West Bengal” with Articles, News and Events; a national reviewer sees “Review for national site”; a pilot owner sees “People & access”. Operational sections stay visible only to their existing roles.
+
+**Test**: Sign in as state-only, national-only, owner and revoked users at mobile and desktop widths. Each sees tasks matching server capabilities; direct forbidden URLs and APIs remain denied.
+
+### US2 — Understand publication status (P1)
+
+An editor can tell whether an item is a draft, saved as publishable source, awaiting a site update, or verified live on the state site. A reviewer can distinguish approval of an exact revision from a deployed national page.
+
+**Test**: Save a draft and published item while Pages is disabled, then deploy a verified artifact. The portal never says “Live” before a deployment receipt matches the source revision. Failed or unknown release stays explicit.
+
+### US3 — Compose an article visually (P1)
+
+An editor creates and revises an article using keyboard-accessible paragraph/headings, bold/italic, ordered/unordered lists, quotes, links, images with required alt text and optional plain-text captions, and simple tables. Raw Markdown remains available for recovery. Saved content is a reviewed Markdown subset, not arbitrary HTML.
+
+**Test**: Compose, save, reload, preview and publish an article containing every supported element; source, preview and built page agree. Pasted HTML/scripts become inert text or are rejected.
+
+### US4 — Add images safely (P1)
+
+An authorized state editor uploads an image into the assigned state, chooses it from a scoped library and inserts it. Draft media is not publicly accessible merely because it was uploaded. Published assets are immutable and national approval captures exact image bytes.
+
+**Test**: Exercise valid upload, wrong state, revoked user, SVG/polyglot, oversized or high-pixel image, duplicate hash, orphaned draft and source change after approval. Only verified media reaches the built site.
+
+### US5 — Review and manage people clearly (P2)
+
+A reviewer sees “Current state version” beside “Approved for national site”, with an explicit action tied to the exact revision. An owner assigns and revokes users under “People & access” with clear scope and notice that no invitation is sent.
+
+**Test**: Existing A/B, stale-preview, withdrawal, identity-proof, replay and last-owner protections still pass; accessible labels and error recovery are checked manually.
+
+## Functional and security requirements
+
+- **FR-001**: Navigation and landing tasks MUST be capability-derived and use editorial language. Hiding a control MUST NOT substitute for server authorization.
+- **FR-002**: Technical IDs, hashes, UTC strings and operation IDs MUST move to expandable details/recovery, except where exact approval or failed-operation repair requires them.
+- **FR-003**: The editor MUST distinguish saved, waiting for site update, verified live in state, approved for national site, waiting for national update and verified live nationally. Unknown status MUST remain unknown.
+- **FR-004**: The visual editor MUST serialize deterministic, bounded safe Markdown and switch reversibly to raw Markdown without silent loss.
+- **FR-005**: Raw HTML, Hugo templates, executable URLs, SVG and active embeds MUST remain rejected in editor, API, preview and public build. Clipboard content MUST not bypass the allowlist.
+- **FR-006**: Tables and captions MUST have documented representations that round-trip through Git, review snapshot and Hugo output. Captions begin as plain text without embedded HTML.
+- **FR-007**: Image upload MUST recheck active grant, state repository push permission, exact Origin, signature, dimensions, bytes and hash on the server. Media MUST be state-scoped and immutable once published.
+- **FR-008**: Draft media MUST stay private; state and national builds MUST use hash-verified assets. Upload failures, Git conflicts and orphaned objects MUST have bounded recovery.
+- **FR-009**: Preview MUST share permitted content semantics with public rendering and identify itself as preview. Display alone cannot make an unverified blob or URL trusted.
+- **FR-010**: Save and publish MUST retain Git compare-and-swap, unsaved-change recovery, reauthentication and explicit national approval of a specific revision.
+- **FR-011**: Existing records MUST remain readable without lossy migration. Author, tags and hero image need an additive backend-owned contract and template parity before UI exposure.
+- **FR-012**: Keyboard, focus, screen-reader status and errors MUST work at 320, 768 and 1280 px. Existing reviewer-owned checklist states remain open until reviewed.
+- **FR-013**: First rollout MUST be West Bengal pilot-only and reversible without enabling legacy state-held main-write credentials or weakening the production recovery gate.
+
+## Key entities
+
+- **Editorial task**: capability-derived destination and plain-language state.
+- **Content revision**: source commit/blob, draft status, assets and optional exact national approval.
+- **Deployment receipt**: verified build identity, source lock and artifact digest used for any live-status claim.
+- **Article asset**: state, immutable content hash, MIME/signature/dimensions, alt text, plain-text caption and lifecycle.
+
+## Measurable outcomes
+
+- **SC-001**: A new state editor can create a draft and identify the next step to make it live without help; no test participant mistakes a saved commit for a live page.
+- **SC-002**: State-only, national-only, owner and revoked personas pass the direct-route/API permission matrix after navigation changes.
+- **SC-003**: Each supported formatting element round-trips through save, reload, preview, review snapshot and public build in fixtures and a West Bengal pilot check.
+- **SC-004**: Representative XSS, unsafe URL, malformed image, wrong-state and stale-revision tests fail closed; zero executable user markup reaches public output.
+- **SC-005**: The previous portal, Worker and public build can be restored without losing source revisions or restoring state-selected national placement.
+
+## Boundaries
+
+No arbitrary HTML mode, iframe, video, script, SVG or third-party embed is included. The first image library is West Bengal scoped. A new paid service or custom R2 domain is not required. Exact media transfer and rendering contracts are backend-owned and must land before portal/build consumers. Karnataka/Kerala and production migration remain parent-feature decisions after pilot acceptance and recovery rehearsal.

@@ -119,6 +119,8 @@ Review date: 2026-11-30. Existing tasks and reviewer checkboxes are unchanged. F
 
 ## Phase 9: Local notification receiver
 
+- [ ] T042 Complete owner-requested editorial UX and secure article-editor acceptance in feature 004 before Karnataka/Kerala migration. This is additive to T031–T033, not a substitute for recovery, legacy credential retirement or reviewer decisions. [FR-010, FR-013–014; SC-001–007]
+
 Sandbox Pages manual action follow-up (2 December 2026; parent FR-012/FR-014):
 - [x] Temporary direct upload acceptance: pin prior sandbox Pages deployment and exact West Bengal source commit; build fresh source inputs, verify publishable item, root asset paths, noindex and public artifact inventory; deploy only to `cms-west-bengal-e2e`; verify public item and record new deployment/rollback evidence. Keep Actions disabled and no automatic trigger. [FR-012, FR-014]
 - [x] Document the exact sandbox destination, read-only build inputs, noindex/output gates, secret scope, recovery artifact and previous Pages deployment rollback in sandbox `docs/sandbox-pages-action.md`. Reviewer-owned security/UX checklist states remain unchanged; provider review still open.

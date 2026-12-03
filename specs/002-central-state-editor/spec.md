@@ -11,6 +11,8 @@
 
 **West Bengal-only acceptance clarification (1 December 2026)**: The owner wants the West Bengal flow exercised before any Karnataka/Kerala live migration. A full pilot test includes portal sign-in, West Bengal source save, signed national preview, approval of an exact revision, and verification of generated public output. Until the safe main-site release/recovery path is active, conduct national approval and public-output checks against an isolated copy of the main repository and a separately served preview. The existing West Bengal source repository may receive test content, but its notifications stay disabled. The live national main repository, served public site, and Karnataka/Kerala main workflows and secrets must remain unchanged. Restore the pilot Worker's disabled registry after the test while retaining test content and approval evidence for review. This is acceptance testing, not permission to activate the production publication pipeline.
 
+**Editorial experience migration gate (3 December 2026)**: The owner requires a simpler task-based portal and a secure visual article editor before expanding the pilot to Karnataka and Kerala. Feature [004-editorial-experience](../004-editorial-experience/spec.md) owns the new UX/editor scope. It preserves safe Markdown storage, exact national revision approval and state isolation. West Bengal functional evidence remains valid, but does not close reviewer, recovery, credential-retirement or production cutover gates.
+
 ## User Scenarios & Testing
 
 ### User Story 1 — Edit only my state's content (Priority: P1)

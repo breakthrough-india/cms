@@ -1,0 +1,44 @@
+# Tasks: Clear Editorial Portal and Secure Article Editor
+
+Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and backend-owned editorial v1. No implementation is implied by a checked planning task.
+
+## Phase 0 — Scope and review
+
+- [x] T001 Capture 3 December 2026 migration readiness from live read-only provider checks and parent Spec Kit tasks; distinguish West Bengal sandbox success from production migration. [FR-013; research]
+- [x] T002 Record user choice of visual safe Markdown, current editor/Sveltia gap, role-based layout proposal and security boundaries. [FR-001–012; spec, plan, design]
+- [ ] T003 Obtain independent security/UX decisions in checklists/security-ux.md. Preserve reviewer ownership and explicitly resolve open requirements-quality items. [FR-004–013]
+- [ ] T004 Review the layout and wording with a nontechnical West Bengal editor, including the pending-build state. Record corrections before Track A deployment. [US1–2; SC-001]
+
+## Phase 1 — Plain-language portal (Track A; no wire-contract change)
+
+- [ ] T005 Implement capability-derived landing tasks and rename the three pilot navigation entries in admin-portal. Preserve direct-route and Worker authorization. [US1; FR-001–002]
+- [ ] T006 Refactor state list/editor into article-first tasks and clear Draft/Saved for next website update states. Keep technical IDs under Details and preserve copy/conflict/session recovery. Do not claim Live until T016. [US2; FR-002–003, FR-010]
+- [ ] T007 Refactor national review and people/access presentation with plain-language exact-revision and scope confirmation, including no-invitation notice. Keep A/B proof, audit and last-owner safeguards. [US5; FR-001–002, FR-010]
+- [ ] T008 Add role matrix, keyboard, focus, 320/768/1280 and publication-wording checks; deploy only to the West Bengal portal preview and retain prior version. [SC-001–002, SC-005]
+
+## Phase 2 — Backend-owned editorial v2 contract before consumers
+
+- [ ] T009 Define and review a single authoritative cms-backend editorial v2 contract: closed Markdown grammar, deterministic serialization, v1 compatibility, table/caption representation, article metadata, media routes/lifecycle, release receipts and limits. Reconcile parent contracts before frontend/Hugo consumers. [FR-004–011]
+- [ ] T010 Threat-model editor paste/raw mode, URLs, media types, decompression/EXIF, tenant boundaries, R2 objects, stale Git saves, release receipts and national snapshots. Add adversarial fixtures before implementation. [FR-005–009; SC-004]
+- [ ] T011 Decide exact static asset transfer with scoped builder identity and no public draft URL. Define per-upload/aggregate quotas, orphan cleanup and rollback. [US4; FR-007–008]
+- [ ] T012 Decide release-receipt authority, source-lock matching, artifact digest and unknown/failed state. Coordinate with parent public recovery T032. [US2; FR-003]
+
+## Phase 3 — Safe article editor and media (Track B)
+
+- [ ] T013 Run a pinned/audited Lexical Markdown/clipboard/table/image round-trip spike against v2 grammar. Use a simpler bounded editor if the spike cannot preserve source safely. [US3; FR-004–006]
+- [ ] T014 Implement canonical backend validation/rendering and Hugo parity for new formatting; retain raw HTML/Hugo rejection and old v1 behavior. [FR-004–006, FR-009, FR-011]
+- [ ] T015 Implement grant-checked state media staging, hash validation, private draft storage, immutable publish/capture and bounded cleanup in existing R2 bucket. [US4; FR-007–008]
+- [ ] T016 Implement verified release receipt/status service. Portal may show Live only for an exact confirmed source lock. [US2; FR-003]
+- [ ] T017 Implement visual article editor, raw Markdown recovery, state asset picker/upload, alt/caption/table controls and accurate preview in portal. [US3–4; FR-004–010]
+- [ ] T018 Extend article templates/metadata only for reviewed v2 fields; keep author/tags/hero out of UI until backend/public parity is proven. [FR-011]
+
+## Phase 4 — Pilot acceptance and recovery
+
+- [ ] T019 Run backend/portal/Hugo tests, XSS/media/permission corpus, v1 migration fixtures, accessible manual review and source-preview-public parity. Record exact versions and outcomes in quickstart.md. [SC-001–004]
+- [ ] T020 Exercise a West Bengal article from draft through site publication and exact national A/B approval, including changed source, withdrawal, failed build and revoked editor. [SC-002–004]
+- [ ] T021 Rehearse independent portal, Worker, R2 and public artifact rollback without deleting approved revisions or restoring state-selected national placement. Record measured usage and operating owner. [SC-005]
+- [ ] T022 Review reviewer-owned checklist decisions and parent T020/T022/T026/T027/T031–T033 before any Karnataka/Kerala or production migration. This feature does not close those gates by itself. [FR-013]
+
+## Consistency analysis
+
+US1/FR-001–002 map to T004–008; US2/FR-003 maps to T006/T012/T016/T019–020; US3/FR-004–006 maps to T009–010/T013–014/T017; US4/FR-007–009 maps to T009–011/T014–017; US5/FR-010 maps to T007/T020; FR-011 maps to T009/T014/T018; FR-012–013 map to T003–004/T008/T019–022. No raw HTML, direct state-selected national placement or automatic production cutover is implied. Backend contract and tests must precede consumer implementation; layout work can proceed independently. Reviewer-owned checkboxes remain open.
