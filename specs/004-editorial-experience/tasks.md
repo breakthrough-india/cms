@@ -11,7 +11,7 @@ Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and
 
 ## Phase 1 — Plain-language portal (Track A; no wire-contract change)
 
-- [ ] T005 Implement capability-derived landing tasks and rename the three pilot navigation entries in admin-portal. Preserve direct-route and Worker authorization. [US1; FR-001–002]
+- [x] T005 Implement capability-derived landing tasks and rename the three pilot navigation entries in admin-portal. Preserve direct-route and Worker authorization. Local code only; deployment and human UX review remain T008/T004. [US1; FR-001–002]
 - [ ] T006 Refactor state list/editor into article-first tasks and clear Draft/Saved for next website update states. Keep technical IDs under Details and preserve copy/conflict/session recovery. Do not claim Live until T016. [US2; FR-002–003, FR-010]
 - [ ] T007 Refactor national review and people/access presentation with plain-language exact-revision and scope confirmation, including no-invitation notice. Keep A/B proof, audit and last-owner safeguards. [US5; FR-001–002, FR-010]
 - [ ] T008 Add role matrix, keyboard, focus, 320/768/1280 and publication-wording checks; deploy only to the West Bengal portal preview and retain prior version. [SC-001–002, SC-005]
@@ -42,3 +42,5 @@ Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and
 ## Consistency analysis
 
 US1/FR-001–002 map to T004–008; US2/FR-003 maps to T006/T012/T016/T019–020; US3/FR-004–006 maps to T009–010/T013–014/T017; US4/FR-007–009 maps to T009–011/T014–017; US5/FR-010 maps to T007/T020; FR-011 maps to T009/T014/T018; FR-012–013 map to T003–004/T008/T019–022. No raw HTML, direct state-selected national placement or automatic production cutover is implied. Backend contract and tests must precede consumer implementation; layout work can proceed independently. Reviewer-owned checkboxes remain open.
+
+Local progress 2026-12-03: T006/T007 are partial plain-language wording and status changes; T013/T017 have a bounded v1 visual editor prototype with exact Markdown round-trip gating and plain-text paste. These tasks remain open because the v2 grammar, image/table support, release receipt, broader UX and reviewer checks are not done. The portal package lock also updates a vulnerable transitive `cross-spawn` to an audited version. No Worker, Hugo, R2 or production behavior changed.

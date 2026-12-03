@@ -3,6 +3,10 @@
 **Date**: 2026-12-03 | **Status**: Proposed; source implementation and deployment pending
 **Specification**: spec.md | **Initial target**: West Bengal pilot portal and sandbox Pages
 
+## Incremental implementation clarification — 2026-12-03
+
+The first local portal slice uses the existing editorial v1 wire contract. It adds capability-derived task navigation and a bounded Lexical visual surface only for article bodies that round-trip exactly through the current grammar: paragraph, heading, bold, bullet list and safe link. Existing bodies outside this grammar stay in Markdown source mode without conversion. Pasting inserts plain text and drops are blocked. No table, image upload, caption, italic, ordered list, quote, deployment receipt or new API behavior is represented as complete by this slice. The backend-owned v2 contract remains a prerequisite for those controls. This local code is not deployed and does not close reviewer-owned checks.
+
 ## Summary and release decision
 
 Deliver two bounded tracks. Track A changes portal information architecture, copy and status presentation without changing authorization. Track B adds visual article editing and images through a new backend-owned content/media contract. The first release stores safe Markdown, not arbitrary HTML. Both tracks must retain state-only scopes, exact national revision approval and a verified release boundary. Roll out Track A before Track B; do not use this feature as permission to migrate Karnataka/Kerala.

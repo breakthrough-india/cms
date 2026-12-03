@@ -1,6 +1,6 @@
 # Pilot validation and recovery guide
 
-Status: proposed checks; no rich-editor code, media route, portal redesign or deployment has been applied under feature 004.
+Status: portal navigation and bounded v1 visual editor implemented locally; no media route, v2 grammar, verified release status or deployment applied under feature 004.
 
 1. In the West Bengal pilot, capture current portal and Worker version IDs, sandbox Pages deployment, source lock and R2 state. Preserve the existing functional sign-in and state-only denial evidence.
 2. For Track A, test state-only, national-only, owner and revoked accounts on direct routes and APIs. Review the task landing page and publication wording with a nontechnical editor. Check keyboard, focus, errors and 320/768/1280 layouts. Do not mark “Live” based on a save response.
@@ -10,3 +10,10 @@ Status: proposed checks; no rich-editor code, media route, portal redesign or de
 6. Roll back portal, Worker and public sandbox versions independently while retaining content revisions and R2 objects for safe cleanup. Rehearse recovery with the previous verified public artifact. Production main and Karnataka/Kerala remain untouched.
 
 Record exact commands, versions, source commits, artifact digests, measured requests/storage/build time and reviewer-owned decisions here during implementation. Local test completion, deployed pilot acceptance and production migration approval are separate states.
+
+## Local evidence — 2026-12-03
+
+- `admin-portal`: task-based home and plain-language navigation, state list/editor status copy, national/access headings, responsive nav grid, bounded article visual editor. The source mode remains available and unsupported Markdown stays unchanged.
+- `npm ci` initially failed with Windows `EPERM` inside the sandbox; an approved external install succeeded. `npm audit` found critical transitive `cross-spawn` before `npm audit fix`; a subsequent audit reported zero vulnerabilities. The lockfile diff must be reviewed before commit.
+- Focused state editor tests include visual typing through the save API, unsupported-source retention, unsafe link refusal, auto-generated URL name and direct state-route denial. `npm run lint` and `npm run build` pass. `npx vitest run --maxWorkers=2 --reporter=dot --reporter=hanging-process` completed with exit 0: 20 files, 87 tests passing. The default Vitest reporter printed success but held the process open, so the hanging-process reporter was used for a clean exit. No provider-backed pilot UX, media, performance, rollback or deployment test has run for feature 004.
+- Rollback for the current slice is the previous portal Pages version and Git commit; editorial v1 records remain untouched. No previous public site or Worker artifact is being replaced.
