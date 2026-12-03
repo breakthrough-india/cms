@@ -74,6 +74,16 @@ Initial owner only: operator resolves a human GitHub main-admin identity and rev
 
 ## Acceptance evidence to collect
 
+### West Bengal state-only sign-in repair, 3 December 2026
+
+The owner subsequently confirmed an interactive sign-in as `anand-raj` and visibility of West Bengal in the pilot portal. This completes the sign-in check. Live direct denial of national and other-state operations remains open; local authorization tests cover those denials. No invitation notification was expected or sent.
+
+The owner reactivated `anand-raj` (GitHub ID 6112962) through the pilot portal. Read-only pilot D1 inspection showed `state_editor/west-bengal/active=1`, access revision 8. No invitation is emitted by the access route; the pilot content Worker still has `NOTIFICATIONS_ENABLED=false` for state publication dispatch, and portal grants do not invoke that dispatch route. The prior OAuth Worker version `7da9808b-7cad-45f3-8663-636530054746` had the production main target and `enabled=false` for West Bengal, so its target authorization computed zero capabilities for the state-only editor. The owner could still enter due to separate owner/national capabilities; owner login did not prove state-editor login.
+
+Spec Kit prerequisite check passed. OAuth/session authorization tests passed 15/15. A staged config under `.tmp` changed the script hash due to its config location, so it was not deployed. A comparison upload from the original OAuth directory reproduced the live script etag `66dc0490dbf198d82829f2342b86546344eedc3858003520632de405e24a0648`. The final staged version `c3bc9d1a-7d1e-4217-bdf6-a276ade456b8` has that same etag, the same pilot D1, portal origin/target, three OAuth secret names and access flag, and only the content Worker's active West Bengal sandbox `EDITORIAL_REGISTRY`. Wrangler dry-run and actual deployment selected that exact version at 100%; provider read-back confirmed it active. The public OAuth authorize route returned 302 to GitHub, and the pilot portal login route returned 200. D1 grant and revision remained unchanged. Interactive sign-in is confirmed by the owner; live state-only denial checks remain outstanding.
+
+If the OAuth change causes an issue, deploy prior version `7da9808b-7cad-45f3-8663-636530054746` at 100%; it preserves data but deliberately disables state-only sign-in. Do not roll back the content Worker or D1 grant to repair this OAuth-only issue. Before any future pilot sign-in deployment, compare both deployed Worker registries for chapter enabled status, source repository, sandbox main target and exact portal origin. Keep the local ignored OAuth Wrangler config aligned with the active sandbox version; sample configuration remains disabled by default. This repair does not establish production readiness or change reviewer checklist states.
+
 US1/SC001: complete permission matrix including direct API and existing sessions.
 US2/SC002: atomic rollback/race/replay evidence and one-audit-per-change assertions.
 US3/SC005: bootstrap once, safe rotation, permanent latch and rollback preserving records.

@@ -7,6 +7,8 @@
 
 **West Bengal-only test clarification (2 December 2026)**: The owner wants to assign a second, state-only user through the portal during isolated West Bengal acceptance. Enable grant mutations only on the already deployed pilot Worker after verifying exact D1/Worker versions, owner authority, target GitHub repository write permission and absence of main/Karnataka/Kerala write permission. The owner confirms the resolved immutable identity and scope in the portal; no developer SQL grant or invitation is substituted. Keep notifications off and national approvals directed at the isolated CMS sandbox. Disable the mutation switch after assignment/revocation acceptance while preserving grants, revision and audit history. This does not approve production activation or reviewer-owned checklist markers.
 
+**State-only sign-in repair (3 December 2026)**: A portal grant must be usable by the named state editor through the pilot OAuth callback. The OAuth Worker must use the same enabled chapter, repository, editor origin, and isolated main-repository target as the active content Worker. A disabled chapter in the OAuth registry can admit an owner while rejecting a state-only editor. Grant assignment does not send an invitation while pilot notifications are disabled; the owner supplies the portal URL out of band. Verify the OAuth and content Worker registries together before state-only acceptance, preserve prior versions for rollback, and do not change national or production OAuth configuration.
+
 ## User Scenarios & Testing
 
 ### User Story 1 — Assign scoped access (Priority: P1)
