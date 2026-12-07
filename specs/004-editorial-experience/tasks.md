@@ -53,4 +53,6 @@ Continuation 2026-12-07: private R2 bucket and additive isolated pilot D1 quota 
 
 Preview follow-up 2026-12-07: extend T017/T019 with a regression for unsaved title/body preview updates and external loaded/saved Markdown synchronization. Keep the record as the single source for preview, preserve local unsaved values, and keep reviewer-owned checklist states open. This addresses FR-016 without changing Worker, R2 or public site contracts.
 
+Visual toolbar follow-up 2026-12-07: T017/T019 cover exact preservation of leading/trailing blank lines, visual-mode availability for the saved `test-article`, three heading controls with `#`/`##`/`###` serialization and preview parity, plus continued source-only handling of images and unsupported Markdown. Map to FR-004/FR-017; no backend, Worker or Hugo contract expansion. Reviewer-owned checklist markers remain open.
+
 Preview progress 2026-12-03: the portal candidate was deployed only to the West Bengal Pages preview for T004/T008 testing. Public HTTP, asset MIME/noindex, provider branch/source, unchanged production deployment and unauthenticated browser rendering passed. T004/T008 remain open pending authenticated role/content checks and nontechnical, responsive and accessibility review. The reviewer-owned checklist remains unchanged.

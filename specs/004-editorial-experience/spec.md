@@ -64,6 +64,7 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-014**: When Git saves a published article but R2 image promotion fails, an editor MUST be able to retry media publication against the exact current saved revision without another Git write; stale or draft revisions MUST be rejected, and the public build MUST remain blocked until the bytes verify.
 - **FR-015**: Abandoned private images MUST remain private and quota-bounded. Deletion requires an owner-reviewed reference scan and an edit freeze because R2 lacks conditional object deletion; automated age-only expiry is prohibited for referenced media.
 - **FR-016**: The article preview MUST reflect the current unsaved title, description, body and image references as the editor changes them. A loaded or saved Markdown revision MUST synchronize the visual editor without silently replacing in-progress local edits; unsupported Markdown remains in source mode.
+- **FR-017**: Existing articles with only leading or trailing blank lines around otherwise supported Markdown MUST retain those exact bytes while using the visual editor. The toolbar MUST offer three named body heading levels, mapped to `#`, `##`, and `###` Markdown and rendered under the article title's heading hierarchy. Unsupported content, including image syntax that the visual editor cannot round-trip, MUST still use source mode without loss.
 
 ## Key entities
 
