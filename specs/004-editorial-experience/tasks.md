@@ -51,4 +51,6 @@ Recovery clarification 2026-12-03: T015 also includes idempotent exact-revision 
 
 Continuation 2026-12-07: private R2 bucket and additive isolated pilot D1 quota table are provisioned and read back. Post-commit repair and private-image read authorization are locally tested. T015/T019/T021 remain open for cleanup tooling, full cross-repo/provider tests, CPU and storage measurement, role/browser acceptance and rollback rehearsal. This is provider provisioning, not an image feature deployment or public release.
 
+Preview follow-up 2026-12-07: extend T017/T019 with a regression for unsaved title/body preview updates and external loaded/saved Markdown synchronization. Keep the record as the single source for preview, preserve local unsaved values, and keep reviewer-owned checklist states open. This addresses FR-016 without changing Worker, R2 or public site contracts.
+
 Preview progress 2026-12-03: the portal candidate was deployed only to the West Bengal Pages preview for T004/T008 testing. Public HTTP, asset MIME/noindex, provider branch/source, unchanged production deployment and unauthenticated browser rendering passed. T004/T008 remain open pending authenticated role/content checks and nontechnical, responsive and accessibility review. The reviewer-owned checklist remains unchanged.

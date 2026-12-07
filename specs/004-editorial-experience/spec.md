@@ -63,6 +63,7 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-013**: First rollout MUST be West Bengal pilot-only and reversible without enabling legacy state-held main-write credentials or weakening the production recovery gate.
 - **FR-014**: When Git saves a published article but R2 image promotion fails, an editor MUST be able to retry media publication against the exact current saved revision without another Git write; stale or draft revisions MUST be rejected, and the public build MUST remain blocked until the bytes verify.
 - **FR-015**: Abandoned private images MUST remain private and quota-bounded. Deletion requires an owner-reviewed reference scan and an edit freeze because R2 lacks conditional object deletion; automated age-only expiry is prohibited for referenced media.
+- **FR-016**: The article preview MUST reflect the current unsaved title, description, body and image references as the editor changes them. A loaded or saved Markdown revision MUST synchronize the visual editor without silently replacing in-progress local edits; unsupported Markdown remains in source mode.
 
 ## Key entities
 
