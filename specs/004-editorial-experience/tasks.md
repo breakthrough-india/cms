@@ -20,14 +20,14 @@ Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and
 
 - [ ] T009 Define and review a single authoritative cms-backend editorial v2 contract: closed Markdown grammar, deterministic serialization, v1 compatibility, table/caption representation, article metadata, media routes/lifecycle, release receipts and limits. Reconcile parent contracts before frontend/Hugo consumers. [FR-004–011]
 - [ ] T010 Threat-model editor paste/raw mode, URLs, media types, decompression/EXIF, tenant boundaries, R2 objects, stale Git saves, release receipts and national snapshots. Add adversarial fixtures before implementation. [FR-005–009; SC-004]
-- [ ] T011 Decide exact static asset transfer with scoped builder identity and no public draft URL. Define per-upload/aggregate quotas, orphan cleanup and rollback. [US4; FR-007–008]
+- [ ] T011 Decide exact static asset transfer with scoped builder identity and no public draft URL. Private R2 staging followed by atomic Git bundle publication is selected; aggregate quotas, orphan cleanup and provider activation remain open. [US4; FR-007–008]
 - [ ] T012 Decide release-receipt authority, source-lock matching, artifact digest and unknown/failed state. Coordinate with parent public recovery T032. [US2; FR-003]
 
 ## Phase 3 — Safe article editor and media (Track B)
 
 - [ ] T013 Run a pinned/audited Lexical Markdown/clipboard/table/image round-trip spike against v2 grammar. Use a simpler bounded editor if the spike cannot preserve source safely. [US3; FR-004–006]
 - [ ] T014 Implement canonical backend validation/rendering and Hugo parity for new formatting; retain raw HTML/Hugo rejection and old v1 behavior. [FR-004–006, FR-009, FR-011]
-- [ ] T015 Implement grant-checked state media staging, hash validation, private draft storage, immutable publish/capture and bounded cleanup in existing R2 bucket. [US4; FR-007–008]
+- [ ] T015 Implement grant-checked state media staging, hash validation, private draft storage in a separate nonpublic R2 bucket, post-commit immutable public R2 promotion, hash-verified state/national capture and bounded cleanup. Image bytes never enter Git. [US4; FR-007–008]
 - [ ] T016 Implement verified release receipt/status service. Portal may show Live only for an exact confirmed source lock. [US2; FR-003]
 - [ ] T017 Implement visual article editor, raw Markdown recovery, state asset picker/upload, alt/caption/table controls and accurate preview in portal. [US3–4; FR-004–010]
 - [ ] T018 Extend article templates/metadata only for reviewed v2 fields; keep author/tags/hero out of UI until backend/public parity is proven. [FR-011]
@@ -44,5 +44,11 @@ Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and
 US1/FR-001–002 map to T004–008; US2/FR-003 maps to T006/T012/T016/T019–020; US3/FR-004–006 maps to T009–010/T013–014/T017; US4/FR-007–009 maps to T009–011/T014–017; US5/FR-010 maps to T007/T020; FR-011 maps to T009/T014/T018; FR-012–013 map to T003–004/T008/T019–022. No raw HTML, direct state-selected national placement or automatic production cutover is implied. Backend contract and tests must precede consumer implementation; layout work can proceed independently. Reviewer-owned checkboxes remain open.
 
 Local progress 2026-12-03: T006/T007 are partial plain-language wording and status changes; T013/T017 have a bounded v1 visual editor prototype with exact Markdown round-trip gating and plain-text paste. These tasks remain open because the v2 grammar, image/table support, release receipt, broader UX and reviewer checks are not done. The portal package lock also updates a vulnerable transitive `cross-spawn` to an audited version. No Worker, Hugo, R2 or production behavior changed.
+
+Image clarification 2026-12-03: public access was confirmed on `cms-media`; the same-bucket draft premise is invalid. The owner explicitly ruled out storing image bytes in Git. The backend contract therefore uses private R2 staging, metadata-only Git saves, post-commit public R2 promotion and hash-verified static capture. T009/T010/T011/T015/T017/T019 remain open until backend, portal, adversarial validation, provider configuration, cleanup and pilot acceptance are evidenced. Reviewer-owned checks remain open.
+
+Recovery clarification 2026-12-03: T015 also includes idempotent exact-revision repair of failed post-commit promotion, with no second Git write. T017 includes a visible portal recovery action after reloading the saved revision. T019 must verify stale/draft denial and repeated repair. Owner-reviewed reference-scanned cleanup and an edit freeze remain open; no age-only lifecycle deletion is authorized. This clarifies FR-008/FR-014/FR-015 without closing reviewer-owned checklist states.
+
+Continuation 2026-12-07: private R2 bucket and additive isolated pilot D1 quota table are provisioned and read back. Post-commit repair and private-image read authorization are locally tested. T015/T019/T021 remain open for cleanup tooling, full cross-repo/provider tests, CPU and storage measurement, role/browser acceptance and rollback rehearsal. This is provider provisioning, not an image feature deployment or public release.
 
 Preview progress 2026-12-03: the portal candidate was deployed only to the West Bengal Pages preview for T004/T008 testing. Public HTTP, asset MIME/noindex, provider branch/source, unchanged production deployment and unauthenticated browser rendering passed. T004/T008 remain open pending authenticated role/content checks and nontechnical, responsive and accessibility review. The reviewer-owned checklist remains unchanged.

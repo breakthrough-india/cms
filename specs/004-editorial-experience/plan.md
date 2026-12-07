@@ -1,6 +1,6 @@
 # Implementation Plan: Editorial Experience
 
-**Date**: 2026-12-03 | **Status**: Proposed; source implementation and deployment pending
+**Date**: 2026-12-03 | **Status**: Pilot source candidate committed; image deployment and reviewer acceptance pending
 **Specification**: spec.md | **Initial target**: West Bengal pilot portal and sandbox Pages
 
 ## Incremental implementation clarification — 2026-12-03
@@ -28,7 +28,8 @@ Static-first output, server-derived permissions, immutable approved revisions, l
 1. **Navigation**: derive task cards and menu entries from the existing capability response. A role-specific landing view names the state and next action. Direct routes and Worker checks remain unchanged. Replace internal labels with plain-language labels and keep an optional “Technical details” disclosure for support. Preserve the current portal theme and component primitives.
 2. **Release status**: use a server-verified build receipt containing sandbox site, source lock and artifact digest. Until that contract exists, show “Saved; waiting for website update” and a public link only when verified independently. No client-side guess based on save time, Git head or cached Pages HTML.
 3. **Editor**: evaluate Lexical in an isolated prototype because Sveltia uses it and it has React/Markdown support. Pin and audit exact dependencies. Allow only selected nodes/transformers; reject or inertly paste unsupported HTML. Use a canonical Markdown AST/renderer shared by backend preview and public-build validation, with parity fixtures against Hugo. Raw Markdown mode must warn before lossy conversion and preserve unrecognized existing text rather than silently rewriting it.
-4. **Images**: reuse the existing R2 bucket under a state-specific prefix, with authenticated bounded staging through the pilot Worker. The backend must verify GitHub identity/grant/repository write each time, file bytes and image dimensions, derive immutable hash keys and keep drafts private. The chosen static-build transfer path must verify hashes before copying published images into the Pages artifact; approval snapshots capture exact bytes. Avoid giving a state editor an R2 account token or main-site media permission. Define retention and orphan cleanup before activation.
+4. **Images (revised 3 December after owner correction)**: `cms-media` has an enabled public r2.dev URL; prefixes cannot make draft objects private. Stage strictly validated PNG images in a separate private pilot R2 bucket bound to the content Worker. Recheck state edit grants and repository push on each upload/read. Keep **image bytes out of Git**; Git contains only the article record and hash reference. After a successful metadata commit, promote exact bytes to an immutable state-scoped key in existing public R2. A failed promotion blocks the next public build; retain the previous artifact. The central state build fetches only fixed published R2 keys and verifies the hash into the Pages artifact. National review captures the exact published R2 bytes. No state-build R2 credential, browser R2 token, public draft URL or custom domain. Keep v1 record shape and legacy Git bundle support for old records. Retain staged objects at least 30 days; owner-scoped reference-scanned cleanup is a separate reviewed operation. The user-selected same-bucket folder for publications PDFs remains independent of this private-draft requirement.
+   Recovery uses a backend-owned, idempotent POST against the exact current Git blob SHA; it only repairs R2 and does not save Git again. Cleanup first produces an owner-reviewed dry-run. Deletion requires frozen edits and fresh reference checks because R2 cannot conditionally delete by ETag. Quotas cap orphan growth while cleanup is pending.
 5. **Safe formatting**: support headings, emphasis, lists, quotes, HTTPS/internal links, simple GFM-like tables and images. Store captions as plain-text asset metadata rendered by a trusted figure template. Do not save HTML figures or arbitrary style attributes. Author/tags/hero metadata is additive only after a reviewed v2 contract and template.
 
 ## Phases and dependencies
@@ -46,6 +47,6 @@ Track A is a portal-only deployment; restore the previous portal Pages version w
 ## Open design decisions
 
 - Exact Markdown table grammar and canonical parser/renderer implementation.
-- Static image transfer and scoped builder credential between R2 and Pages; no public draft URL.
+- Private pilot bucket provisioning and reference-scanned cleanup before live image activation; no public draft URL. Published state images use existing public R2 and hash-verified build capture, so Pages needs no R2 credential.
 - Whether author, tags and hero image are included in the first rich-editor slice or a subsequent article-metadata slice.
 - Deployment receipt source and retention. It must be verifiable without exposing Cloudflare account credentials to browser users.

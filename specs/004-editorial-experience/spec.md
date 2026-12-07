@@ -36,6 +36,8 @@ An editor creates and revises an article using keyboard-accessible paragraph/hea
 
 An authorized state editor uploads an image into the assigned state, chooses it from a scoped library and inserts it. Draft media is not publicly accessible merely because it was uploaded. Published assets are immutable and national approval captures exact image bytes.
 
+**Pilot clarification, 3 December 2026**: The first image slice accepts strictly validated PNG, adds per-article upload/insert and private preview, and stores image bytes only in R2. Git holds metadata and hash references; a verified site build copies published R2 bytes into the artifact. A reusable library, JPEG/WebP, captions and visual image nodes remain separate acceptance work. The current public `cms-media` bucket cannot hold drafts; a separate private pilot bucket is required. This clarification narrows the first slice without marking the full US4 or reviewer checklist complete.
+
 **Test**: Exercise valid upload, wrong state, revoked user, SVG/polyglot, oversized or high-pixel image, duplicate hash, orphaned draft and source change after approval. Only verified media reaches the built site.
 
 ### US5 — Review and manage people clearly (P2)
@@ -59,6 +61,8 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-011**: Existing records MUST remain readable without lossy migration. Author, tags and hero image need an additive backend-owned contract and template parity before UI exposure.
 - **FR-012**: Keyboard, focus, screen-reader status and errors MUST work at 320, 768 and 1280 px. Existing reviewer-owned checklist states remain open until reviewed.
 - **FR-013**: First rollout MUST be West Bengal pilot-only and reversible without enabling legacy state-held main-write credentials or weakening the production recovery gate.
+- **FR-014**: When Git saves a published article but R2 image promotion fails, an editor MUST be able to retry media publication against the exact current saved revision without another Git write; stale or draft revisions MUST be rejected, and the public build MUST remain blocked until the bytes verify.
+- **FR-015**: Abandoned private images MUST remain private and quota-bounded. Deletion requires an owner-reviewed reference scan and an edit freeze because R2 lacks conditional object deletion; automated age-only expiry is prohibited for referenced media.
 
 ## Key entities
 
