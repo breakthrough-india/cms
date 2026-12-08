@@ -26,6 +26,7 @@ Input: spec.md, plan.md, research.md, data-model.md, design/portal-layout.md and
 ## Phase 3 — Safe article editor and media (Track B)
 
 - [ ] T013 Run a pinned/audited Lexical Markdown/clipboard/table/image round-trip spike against v2 grammar. Use a simpler bounded editor if the spike cannot preserve source safely. [US3; FR-004–006]
+- [x] T013a Trial pinned MDXEditor on the existing v1 pilot grammar and article fixtures; resolve its Lexical version, package audit, content preservation, source fallback, preview/save parity and bundle size before choosing a portal replacement. Local candidate validation is recorded below; T013 stays open for the full v2 grammar and signed-in pilot acceptance remains T019. [FR-016–019]
 - [ ] T014 Implement canonical backend validation/rendering and Hugo parity for new formatting; retain raw HTML/Hugo rejection and old v1 behavior. [FR-004–006, FR-009, FR-011]
 - [ ] T015 Implement grant-checked state media staging, hash validation, private draft storage in a separate nonpublic R2 bucket, post-commit immutable public R2 promotion, hash-verified state/national capture and bounded cleanup. Image bytes never enter Git. [US4; FR-007–008]
 - [ ] T016 Implement verified release receipt/status service. Portal may show Live only for an exact confirmed source lock. [US2; FR-003]
@@ -54,5 +55,9 @@ Continuation 2026-12-07: private R2 bucket and additive isolated pilot D1 quota 
 Preview follow-up 2026-12-07: extend T017/T019 with a regression for unsaved title/body preview updates and external loaded/saved Markdown synchronization. Keep the record as the single source for preview, preserve local unsaved values, and keep reviewer-owned checklist states open. This addresses FR-016 without changing Worker, R2 or public site contracts.
 
 Visual toolbar follow-up 2026-12-07: T017/T019 cover exact preservation of leading/trailing blank lines, visual-mode availability for the saved `test-article`, three heading controls with `#`/`##`/`###` serialization and preview parity, plus continued source-only handling of images and unsupported Markdown. Map to FR-004/FR-017; no backend, Worker or Hugo contract expansion. Reviewer-owned checklist markers remain open.
+
+Live preview/save regression 2026-12-08: T017/T019 also require a visual edit on the saved `test-article` body containing multiple blank paragraphs to change the preview and save payload. Apply syntax admission only at mode entry; never silently suppress a permitted editor change because the previous record is temporarily noncanonical. Allow only extra-empty-line normalization with a visible notice; preserve source recovery and server validation. Map to FR-016/FR-018; reviewer-owned checklist remains open.
+
+Packaged-editor consistency check 2026-12-08: FR-019 maps to T013a and T019; FR-004/005/016–018 remain enforced by admission, server validation, source recovery and save/preview fixtures. No new backend or public renderer grammar is authorized. Reviewer-owned checklist markers and parent migration gates stay open.
 
 Preview progress 2026-12-03: the portal candidate was deployed only to the West Bengal Pages preview for T004/T008 testing. Public HTTP, asset MIME/noindex, provider branch/source, unchanged production deployment and unauthenticated browser rendering passed. T004/T008 remain open pending authenticated role/content checks and nontechnical, responsive and accessibility review. The reviewer-owned checklist remains unchanged.
