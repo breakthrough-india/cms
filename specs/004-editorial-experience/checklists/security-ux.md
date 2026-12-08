@@ -2,6 +2,8 @@
 
 Reviewer-owned. Leave markers open until an independent reviewer records decisions.
 
+Owner-reported PNG rejection, 8 December 2026: synthetic and local-only real-file fixtures must prove the bounded `sRGB`/`gAMA`/`pHYs` allowlist while text/EXIF/profile, duplicate, misplaced, corrupt and oversized chunks still fail closed. This note does not change reviewer-owned checkbox states.
+
 - [ ] Is the safe Markdown grammar closed and equivalent across editor, Worker, preview and Hugo?
 - [ ] Do paste, raw mode, links, tables, captions and existing records fail safely without silent loss?
 - [ ] Are media grants rechecked per operation, with state isolation and no browser R2 credential?

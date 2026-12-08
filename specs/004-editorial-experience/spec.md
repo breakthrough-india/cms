@@ -9,6 +9,7 @@
 
 - The user selected a visual editor that stores safe Markdown, with headings, formatting, links, images, captions and tables. Arbitrary pasted or saved HTML is outside the first release.
 - Pilot preview correction, 8 December 2026: empty Markdown source lines separate blocks; they are not visible line-break elements. A screenshot of the West Bengal article shows the preview adding large gaps that the visual editor does not show. The current public renderer also emits no element for empty lines.
+- Pilot PNG clarification, 8 December 2026: the owner's selected 966×549 RGBA screenshot was rejected with `IMAGE_INVALID` because it contains standard `sRGB`, `gAMA` and `pHYs` chunks. Admit only these bounded color/density hints as specified in backend-owned `editorial-media-v1`; identifying metadata and unrecognized chunks remain rejected. An upload must still complete before its image appears in the article or public build.
 - Preserve state-only editing and main-site-only approval of a specific revision. A state editor never chooses national placement.
 - A source save, published state record, live state page, national approval and live national page are distinct states. A Git commit alone is not evidence of deployment.
 - West Bengal is the pilot. Karnataka, Kerala, the production main site and their legacy editors stay on their current paths until the parent migration gates close.
@@ -55,7 +56,7 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-004**: The visual editor MUST serialize deterministic, bounded safe Markdown and switch reversibly to raw Markdown without silent loss.
 - **FR-005**: Raw HTML, Hugo templates, executable URLs, SVG and active embeds MUST remain rejected in editor, API, preview and public build. Clipboard content MUST not bypass the allowlist.
 - **FR-006**: Tables and captions MUST have documented representations that round-trip through Git, review snapshot and Hugo output. Captions begin as plain text without embedded HTML.
-- **FR-007**: Image upload MUST recheck active grant, state repository push permission, exact Origin, signature, dimensions, bytes and hash on the server. Media MUST be state-scoped and immutable once published.
+- **FR-007**: Image upload MUST recheck active grant, state repository push permission, exact Origin, signature, dimensions, bytes and hash on the server. Ordinary PNG color/density hints MUST be accepted only under the backend contract's bounded allowlist; identifying metadata, unknown chunks and executable formats remain rejected. Media MUST be state-scoped and immutable once published.
 - **FR-008**: Draft media MUST stay private; state and national builds MUST use hash-verified assets. Upload failures, Git conflicts and orphaned objects MUST have bounded recovery.
 - **FR-009**: Preview MUST share permitted content semantics with public rendering and identify itself as preview. Empty Markdown lines MUST NOT create visible break elements; paragraph and heading spacing must come from block styles. Display alone cannot make an unverified blob or URL trusted.
 - **FR-010**: Save and publish MUST retain Git compare-and-swap, unsaved-change recovery, reauthentication and explicit national approval of a specific revision.
