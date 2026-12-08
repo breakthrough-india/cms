@@ -7,6 +7,7 @@ Owner: feature author. These are specification checks, not implementation comple
 - [x] Backend contract ownership and consumer order are explicit.
 - [x] Existing v1 articles and state/national permission boundaries are preserved.
 - [x] Draft asset privacy, image validation, XSS and rollback are specified.
-- [ ] Exact Markdown table/image/caption grammar and media transfer limits are decided by backend v2 review.
-- [ ] Verified deployment receipt source and retention are decided with public release/recovery work.
-- [ ] Article metadata first-slice scope is confirmed against editor research and templates.
+- [ ] Backend-owned v2 Markdown table/image/caption grammar and media limits are independently reviewed against Worker, portal, build and national-snapshot fixtures. A design is now recorded in `cms-backend/specs/002-state-content-pilot/contracts/editorial-experience-v2.md`; review and implementation remain open.
+- [ ] Served artifact manifest, post-deployment receipt, exact Pages deployment verification and retention are independently reviewed with public recovery. The design specifies at least 180 days and longer for an active rollback baseline; no receipt or status service is live.
+- [x] Author, tags, categories and hero image are explicitly deferred to a separate metadata slice; the limited v1 and complete visual-editor profiles do not imply these fields.
+- [ ] The limited pilot and complete visual-editor release profiles have separate, measurable signed-in acceptance evidence and are labelled accurately in the portal and release notes.

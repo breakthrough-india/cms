@@ -1,6 +1,8 @@
 # Pilot validation and recovery guide
 
-Status: portal navigation and bounded v1 visual editor deployed to the West Bengal portal preview; no media route, v2 grammar, verified release status or production deployment applied under feature 004.
+Status: portal navigation, bounded v1 visual editor and PNG media route deployed to the isolated West Bengal pilot. Authenticated image/save/public acceptance, v2 grammar, verified release status and production deployment remain open.
+
+Specification-only clarification, 8 December 2026: the backend-owned `editorial-experience-v2.md` now defines the limited v1 pilot versus complete visual-editor release, closed v2 Markdown/AST, table/image/caption and same-state picker rules, plus served-manifest/post-deployment receipt authority and at least 180-day recovery receipt retention. The owning spec adds FR-020–022 and SC-006; the plan, design data model, requirements-quality checklist and tasks trace those decisions. This is a design change only: no v2 parser, picker, receipt API, provider credential, portal build, Worker, R2 object or public artifact changed. The current pilot still needs an authenticated image upload/save/reload/build, and no live badge is justified. Rollback for this documentation-only change is the prior contract/spec revision; it cannot roll back deployed content or access decisions. Reviewer-owned checklist markers remain open.
 
 1. In the West Bengal pilot, capture current portal and Worker version IDs, sandbox Pages deployment, source lock and R2 state. Preserve the existing functional sign-in and state-only denial evidence.
 2. For Track A, test state-only, national-only, owner and revoked accounts on direct routes and APIs. Review the task landing page and publication wording with a nontechnical editor. Check keyboard, focus, errors and 320/768/1280 layouts. Do not mark “Live” based on a save response.

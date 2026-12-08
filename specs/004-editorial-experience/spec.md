@@ -1,13 +1,16 @@
 # Feature Specification: Clear Editorial Portal and Secure Article Editor
 
 **Feature directory**: 004-editorial-experience | **Baseline**: pilot/west-bengal-editor
-**Created**: 2026-12-03 | **Status**: Design and release planning; no implementation or deployment implied
+**Created**: 2026-12-03 | **Status**: Limited West Bengal pilot deployed; complete editor and release-status acceptance open
 **Parent**: ../002-central-state-editor/spec.md and ../003-pilot-access-management/spec.md
 **Input**: Make State Content, National Review and Pilot Access intuitive for nontechnical users; add article creation features with security first.
 
 ## Clarification decisions
 
 - The user selected a visual editor that stores safe Markdown, with headings, formatting, links, images, captions and tables. Arbitrary pasted or saved HTML is outside the first release.
+- Release-slice clarification, 8 December 2026: the deployed v1 pilot is a limited authoring candidate, not the complete P1 editor or a Sveltia replacement. Its visual controls cover paragraph, three headings, bold, unordered list and safe link only for round-trippable bodies; image upload is separate and image syntax can require source mode. Before calling even this slice accepted, prove one authenticated image upload, save/reload, immutable promotion, pinned sandbox build, served-page comparison and rollback. The complete visual release requires the remaining US3/US4 controls, provider acceptance and a verified live-status service. No Karnataka/Kerala expansion follows from limited-pilot acceptance.
+- Format clarification, 8 December 2026: [backend-owned editorial-experience-v2](https://github.com/breakthrough-india/cms-backend/blob/pilot/west-bengal-editor/specs/002-state-content-pilot/contracts/editorial-experience-v2.md) defines the closed AST/Markdown grammar, deterministic export, v1 lossless fallback, tables, captions and image-library scope. It is design-only; the current v1 validator and renderers do not yet enforce v2. Golden fixtures and backend/public/portal parity precede v2 controls.
+- Live-status clarification, 8 December 2026: a verified status requires the main-owned served artifact manifest plus a post-deployment receipt bound to the actual Pages project/deployment and retained with the recovery release. The backend exposes a read-only exact-revision status; missing or unverifiable evidence is unknown, not live. Until implemented, saves remain pending/unverified.
 - Pilot preview correction, 8 December 2026: empty Markdown source lines separate blocks; they are not visible line-break elements. A screenshot of the West Bengal article shows the preview adding large gaps that the visual editor does not show. The current public renderer also emits no element for empty lines.
 - Pilot PNG clarification, 8 December 2026: the owner's selected 966×549 RGBA screenshot was rejected with `IMAGE_INVALID` because it contains standard `sRGB`, `gAMA` and `pHYs` chunks. Admit only these bounded color/density hints as specified in backend-owned `editorial-media-v1`; identifying metadata and unrecognized chunks remain rejected. An upload must still complete before its image appears in the article or public build.
 - Pilot R2 clarification, 8 December 2026: after the PNG fix, the same upload still returned `IMAGE_INVALID`, but private R2 contained the exact original bytes. The backend compared Cloudflare's `ArrayBuffer` SHA-256 checksum as though it were an iterable byte array. Correct the checksum normalization and cover the real R2 type in tests; never treat missing or mismatched checksums as success.
@@ -35,11 +38,15 @@ An editor creates and revises an article using keyboard-accessible paragraph/hea
 
 **Test**: Compose, save, reload, preview and publish an article containing every supported element; source, preview and built page agree. Pasted HTML/scripts become inert text or are rejected.
 
+**Release distinction**: run this complete-element test only for the complete visual release. The limited pilot has its own authenticated upload/save/build acceptance above and must be labelled as limited when that test has not passed.
+
 ### US4 — Add images safely (P1)
 
 An authorized state editor uploads an image into the assigned state, chooses it from a scoped library and inserts it. Draft media is not publicly accessible merely because it was uploaded. Published assets are immutable and national approval captures exact image bytes.
 
 **Pilot clarification, 3 December 2026**: The first image slice accepts strictly validated PNG, adds per-article upload/insert and private preview, and stores image bytes only in R2. Git holds metadata and hash references; a verified site build copies published R2 bytes into the artifact. A reusable library, JPEG/WebP, captions and visual image nodes remain separate acceptance work. The current public `cms-media` bucket cannot hold drafts; a separate private pilot bucket is required. This clarification narrows the first slice without marking the full US4 or reviewer checklist complete.
+
+**V2 decision, 8 December 2026**: the picker may reuse only already published images within the same state after a fresh grant check; private uploads remain bound to their current article. Each image occurs once per article and may carry an optional plain-text caption on its asset reference, rendered only by a trusted figure template. Keep PNG-only limits until another decoder contract is reviewed. See the backend-owned v2 contract for exact grammar and limits.
 
 **Test**: Exercise valid upload, wrong state, revoked user, SVG/polyglot, oversized or high-pixel image, duplicate hash, orphaned draft and source change after approval. Only verified media reaches the built site.
 
@@ -70,6 +77,9 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-017**: Existing articles with only leading or trailing blank lines around otherwise supported Markdown MUST retain those exact bytes while using the visual editor. The toolbar MUST offer three named body heading levels, mapped to `#`, `##`, and `###` Markdown and rendered under the article title's heading hierarchy. Unsupported content, including image syntax that the visual editor cannot round-trip, MUST still use source mode without loss.
 - **FR-018**: Once an article enters visual mode from a supported source, every permitted visual edit MUST update the record, safe preview and subsequent save payload, including after multiple blank paragraphs. Supported-syntax admission applies when entering visual mode, not as a condition that silently drops later editor changes. Extra empty lines in existing otherwise supported Markdown MAY be normalized by the visual editor, with a visible notice and source-mode access to exact spacing. Unsupported content returned by a save or reload MUST remain recoverable in Markdown source mode, with no silent overwrite.
 - **FR-019**: A packaged visual editor trial MUST prove Markdown import/export, source recovery, preview/save synchronization and the existing security boundaries on representative West Bengal content before replacing the pilot editor. A package MUST NOT expand accepted HTML, link, image or cross-state behavior by default. A failed trial leaves the current portal deployment available for rollback.
+- **FR-020**: The portal and release notes MUST distinguish the limited v1 pilot from the complete visual-editor release. The limited slice MUST pass a signed-in image upload, exact saved/reloaded record, hash-verified sandbox build and served-page comparison before acceptance. The complete release MUST meet every US3/US4 control, the backend-owned v2 grammar and exact-revision live-status contract before being called complete or considered for another state.
+- **FR-021**: A v2 visual document MUST follow the backend-owned closed Markdown/AST and deterministic serialization contract, including safe legacy fallback, one-level lists/quotes, bounded plain-text tables, standalone hashed image references and plain-text asset captions. Portal, Worker, state build and national snapshot MUST pass one shared golden/adversarial corpus before exposing a v2 control.
+- **FR-022**: A `live` claim MUST require both a verified served artifact manifest and a post-deployment receipt for the current Pages project/deployment and the exact item revision or national approval. Missing, stale, failed or unverifiable evidence MUST NOT produce `live`; receipts remain available with the approved recovery baseline for the contract's retention period.
 
 ## Key entities
 
@@ -85,6 +95,7 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **SC-003**: Each supported formatting element round-trips through save, reload, preview, review snapshot and public build in fixtures and a West Bengal pilot check.
 - **SC-004**: Representative XSS, unsafe URL, malformed image, wrong-state and stale-revision tests fail closed; zero executable user markup reaches public output.
 - **SC-005**: The previous portal, Worker and public build can be restored without losing source revisions or restoring state-selected national placement.
+- **SC-006**: One authenticated West Bengal article with a real-world allowed PNG is saved, reloaded, built from pinned inputs and compared at the served sandbox URL before accepting the limited pilot. The complete visual release additionally passes each v2 node through source, preview, Git, national snapshot and public output, with no silent normalization of legacy records.
 
 ## Boundaries
 

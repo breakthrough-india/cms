@@ -1,7 +1,15 @@
 # Implementation Plan: Editorial Experience
 
-**Date**: 2026-12-03 | **Status**: Pilot source candidate committed; image deployment and reviewer acceptance pending
+**Date**: 2026-12-03 | **Status**: Limited pilot preview and image Worker deployed; signed-in image, complete editor and reviewer acceptance pending
 **Specification**: spec.md | **Initial target**: West Bengal pilot portal and sandbox Pages
+
+## Current release and contract decision — 2026-12-08
+
+Use two explicitly named release profiles. The **limited v1 pilot** is a constrained West Bengal test surface with visual paragraph/heading/bold/bullet/link controls and a separate PNG upload; it is not accepted until an authenticated image/save/reload/pinned-build/served-page/rollback journey passes. The **complete visual editor** adds italic, ordered list, quote, table, visual image placement, plain-text caption, same-state published-image picker and verified live status. Neither profile authorizes Karnataka/Kerala migration or national placement by a state editor. Label the current portal and pilot evidence accordingly.
+
+The authoritative backend design is [editorial-experience-v2](https://github.com/breakthrough-india/cms-backend/blob/pilot/west-bengal-editor/specs/002-state-content-pilot/contracts/editorial-experience-v2.md). It fixes the closed AST/Markdown grammar, canonical export, v1 byte-preserving fallback, single-occurrence hashed image blocks, asset-level plain-text captions, same-state published-image reuse and PNG-only media limits. Backend validation, portal editor/preview, state build and national snapshot must use one golden/adversarial corpus and equivalent node semantics before a v2 control appears. A direct shared JavaScript parser is preferred where runtime constraints allow; otherwise parity fixtures and contract tests are mandatory. The existing regex-based renderers are v1 compatibility code, not proof of v2 parity.
+
+`cms` owns the build artifact manifest and post-deployment immutable GitHub Release receipt; `cms-backend` owns the read-only status API. After Pages deployment and served-origin verification, the main release workflow writes a separate receipt under a deterministic tag based on the deployment ID. Retain it for at least 180 days and longer for any active rollback baseline. The backend compares the current Cloudflare Pages deployment ID, served manifest, immutable receipt and exact source/approval revision before returning live. The browser receives no provider credential and cannot select an arbitrary status target. Failure or missing evidence yields unknown/pending. Until both sides are implemented and provider-tested, the portal continues to say website update unverified. This design introduces no new D1 database; measure provider read cost/latency and keep a bounded cache.
 
 ## Incremental implementation clarification — 2026-12-03
 
@@ -30,7 +38,7 @@ Static-first output, server-derived permissions, immutable approved revisions, l
 ## Architecture decisions
 
 1. **Navigation**: derive task cards and menu entries from the existing capability response. A role-specific landing view names the state and next action. Direct routes and Worker checks remain unchanged. Replace internal labels with plain-language labels and keep an optional “Technical details” disclosure for support. Preserve the current portal theme and component primitives.
-2. **Release status**: use a server-verified build receipt containing sandbox site, source lock and artifact digest. Until that contract exists, show “Saved; waiting for website update” and a public link only when verified independently. No client-side guess based on save time, Git head or cached Pages HTML.
+2. **Release status**: follow the exact served-manifest, post-deployment receipt and provider-ID verification in the current decision above. Until that service exists, show “Saved; waiting for website update” and a public link only when verified independently. No client-side guess based on save time, Git head or cached Pages HTML.
 3. **Editor**: evaluate Lexical in an isolated prototype because Sveltia uses it and it has React/Markdown support. Pin and audit exact dependencies. Allow only selected nodes/transformers; reject or inertly paste unsupported HTML. Use a canonical Markdown AST/renderer shared by backend preview and public-build validation, with parity fixtures against Hugo. Raw Markdown mode must warn before lossy conversion and preserve unrecognized existing text rather than silently rewriting it.
    Preview follow-up: treat the Markdown record as the source of truth. The visual editor must report each supported change to that record; it must reinitialize only on a deliberate external revision/load or mode switch, without remounting on every keystroke. The safe preview reads that record and never renders raw HTML.
    Blank-line and heading follow-up: allow exact Markdown round trips on the editable core after splitting only leading/trailing LF characters. Keep those boundary bytes fixed for the lifetime of a visual editing session and concatenate them around each serialized edit; source mode can change them. Reinitialize the boundary on an explicit saved revision or mode switch. Expose `#`, `##`, `###` as Heading 1/2/3; existing preview/public renderers map them to h3/h4/h5 beneath the article title. Keep unsupported syntax in source mode and do not broaden backend markup acceptance.
@@ -56,9 +64,9 @@ Static-first output, server-derived permissions, immutable approved revisions, l
 
 Track A is a portal-only deployment; restore the previous portal Pages version while preserving data. Track B needs compatible v1 reads throughout: disable new editor/media routes, restore prior portal and Worker versions, retain staged R2 objects for reference-scanned cleanup, and freeze the last verified public build. Never restore state-controlled national placement. Do not move Karnataka/Kerala credentials during this feature.
 
-## Open design decisions
+## Remaining implementation and review decisions
 
-- Exact Markdown table grammar and canonical parser/renderer implementation.
-- Private pilot bucket provisioning and reference-scanned cleanup before live image activation; no public draft URL. Published state images use existing public R2 and hash-verified build capture, so Pages needs no R2 credential.
-- Whether author, tags and hero image are included in the first rich-editor slice or a subsequent article-metadata slice.
-- Deployment receipt source and retention. It must be verifiable without exposing Cloudflare account credentials to browser users.
+- Choose and pin a parser/serializer implementation that conforms to the backend-owned v2 grammar and passes the cross-runtime golden corpus; the grammar itself is decided.
+- The private pilot bucket is provisioned. Reference-scanned cleanup, measured CPU/storage and provider-backed media acceptance remain open; no public draft URL or browser R2 credential is permitted.
+- Author, tags, categories and hero image are a subsequent reviewed metadata slice, not part of either editor release profile here.
+- Build and verify the served artifact manifest, post-deployment receipt and read-only status API, then rehearse provider failure and rollback. The source, retention and authority rules are decided above; no `live` status is implemented yet.
