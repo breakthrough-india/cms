@@ -8,6 +8,7 @@
 ## Clarification decisions
 
 - The user selected a visual editor that stores safe Markdown, with headings, formatting, links, images, captions and tables. Arbitrary pasted or saved HTML is outside the first release.
+- Pilot preview correction, 8 December 2026: empty Markdown source lines separate blocks; they are not visible line-break elements. A screenshot of the West Bengal article shows the preview adding large gaps that the visual editor does not show. The current public renderer also emits no element for empty lines.
 - Preserve state-only editing and main-site-only approval of a specific revision. A state editor never chooses national placement.
 - A source save, published state record, live state page, national approval and live national page are distinct states. A Git commit alone is not evidence of deployment.
 - West Bengal is the pilot. Karnataka, Kerala, the production main site and their legacy editors stay on their current paths until the parent migration gates close.
@@ -56,7 +57,7 @@ A reviewer sees “Current state version” beside “Approved for national site
 - **FR-006**: Tables and captions MUST have documented representations that round-trip through Git, review snapshot and Hugo output. Captions begin as plain text without embedded HTML.
 - **FR-007**: Image upload MUST recheck active grant, state repository push permission, exact Origin, signature, dimensions, bytes and hash on the server. Media MUST be state-scoped and immutable once published.
 - **FR-008**: Draft media MUST stay private; state and national builds MUST use hash-verified assets. Upload failures, Git conflicts and orphaned objects MUST have bounded recovery.
-- **FR-009**: Preview MUST share permitted content semantics with public rendering and identify itself as preview. Display alone cannot make an unverified blob or URL trusted.
+- **FR-009**: Preview MUST share permitted content semantics with public rendering and identify itself as preview. Empty Markdown lines MUST NOT create visible break elements; paragraph and heading spacing must come from block styles. Display alone cannot make an unverified blob or URL trusted.
 - **FR-010**: Save and publish MUST retain Git compare-and-swap, unsaved-change recovery, reauthentication and explicit national approval of a specific revision.
 - **FR-011**: Existing records MUST remain readable without lossy migration. Author, tags and hero image need an additive backend-owned contract and template parity before UI exposure.
 - **FR-012**: Keyboard, focus, screen-reader status and errors MUST work at 320, 768 and 1280 px. Existing reviewer-owned checklist states remain open until reviewed.
