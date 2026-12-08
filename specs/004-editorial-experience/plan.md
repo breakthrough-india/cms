@@ -67,7 +67,7 @@ Track A is a portal-only deployment; restore the previous portal Pages version w
 
 ## Remaining implementation and review decisions
 
-- Choose and pin a parser/serializer implementation that conforms to the backend-owned v2 grammar and passes the cross-runtime golden corpus; the grammar itself is decided.
+- Backend parser/serializer selection, 9 December 2026: pin mdast from/to Markdown plus GFM syntax and tree extensions in `cms-backend` and keep a closed normalized AST with byte-exact canonical round trips. This foundation is not connected to Worker saves. Copy or generate the authoritative corpus with its checked digest into portal and public-build tests, prove both runtime renderers and national snapshots agree, and only then activate v2 validation and controls. A library parse alone does not prove safe rendering or source preservation.
 - The private pilot bucket is provisioned. Reference-scanned cleanup, measured CPU/storage and provider-backed media acceptance remain open; no public draft URL or browser R2 credential is permitted.
 - Author, tags, categories and hero image are a subsequent reviewed metadata slice, not part of either editor release profile here.
 - Build and verify the served artifact manifest, post-deployment receipt and read-only status API, then rehearse provider failure and rollback. The source, retention and authority rules are decided above; no `live` status is implemented yet.
